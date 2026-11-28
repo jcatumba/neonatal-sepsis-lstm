@@ -169,7 +169,7 @@ def timestamp_expression(column: str, alias: str = "e") -> sql.Composed:
 
 
 def source_queries(table: str, time_column: str, available_column: str | None,
-                   admissions: list[str], patients: list[str]):
+                   admissions: list[str], patients: list[str], items: list[str] | None = None):
     event_time = timestamp_expression(time_column)
     admission_time = timestamp_expression("admittime", "a")
     base = sql.SQL("""
@@ -177,6 +177,12 @@ def source_queries(table: str, time_column: str, available_column: str | None,
           ON e.subject_id = a.subject_id AND e.hadm_id = a.hadm_id
         WHERE a.hadm_id = ANY(%s) AND a.subject_id = ANY(%s)
     """).format(sql.Identifier(table))
+    params = (admissions, patients)
+    if items is not None:
+        if not items:
+            raise ValueError("An item filter must not be empty.")
+        base += sql.SQL(" AND e.itemid = ANY(%s)")
+        params += (items,)
     window = sql.SQL(" AND {} >= {} AND {} < {} + interval '24 hours'").format(
         event_time, admission_time, event_time, admission_time)
     availability = (timestamp_expression(available_column) if available_column else sql.SQL("NULL::timestamp"))
@@ -191,12 +197,13 @@ def source_queries(table: str, time_column: str, available_column: str | None,
           count(*) FILTER (WHERE {t} >= {a} AND {t} < {a} + interval '24 hours'
             AND {s} >= {t} AND {s} < {a} + interval '24 hours') AS verified_available_events
     """).format(t=event_time, a=admission_time, s=availability) + base
-    return base, window, summary, (admissions, patients)
+    return base, window, summary, params
 
 
-def fetch_events(connection, table: str, admissions: list[str], patients: list[str]):
+def fetch_events(connection, table: str, admissions: list[str], patients: list[str],
+                 items: list[str] | None = None):
     time_column, numeric, raw, unit, available = EVENT_SOURCES[table]
-    base, window, summary, params = source_queries(table, time_column, available, admissions, patients)
+    base, window, summary, params = source_queries(table, time_column, available, admissions, patients, items)
     timing = fetch_frame(connection, summary, params).iloc[0].to_dict()
     expression = lambda name: sql.SQL("e.{}").format(sql.Identifier(name))
     query = sql.SQL("""

@@ -40,25 +40,32 @@ def complete_sequences(observed: np.ndarray, medians: np.ndarray) -> np.ndarray:
     return np.where(np.isfinite(filled), filled, medians)
 
 
-def fold_sequences(training: np.ndarray, validation: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    if (training.ndim != 3 or training.shape[1] != 10 or training.shape[2] == 0
-            or validation.ndim != 3 or validation.shape[1:] != training.shape[1:]):
-        raise ValueError("Expected matching ten-bin biomarker arrays.")
+def fit_sequence_preprocessor(training: np.ndarray) -> tuple[np.ndarray, MinMaxScaler]:
+    if training.ndim != 3 or training.shape[1] != 10 or training.shape[2] == 0:
+        raise ValueError("Expected ten-bin biomarker arrays.")
     markers = training.shape[-1]
     if not np.isfinite(training).any(axis=(0, 1)).all():
         raise ValueError("Each biomarker must be observed in the fold's fitting population.")
     medians = np.nanmedian(training, axis=(0, 1))
     filled_train = complete_sequences(training, medians)
     scaler = MinMaxScaler().fit(filled_train.reshape(-1, markers))
-    result = []
-    for raw, filled in ((training, filled_train),
-                        (validation, complete_sequences(validation, medians))):
-        values = scaler.transform(filled.reshape(-1, markers)).reshape(filled.shape)
-        sequences = np.concatenate((values, np.isfinite(raw)), axis=2).astype(np.float32)
-        if not np.isfinite(sequences).all():
-            raise ValueError("Fold preprocessing produced nonfinite values.")
-        result.append(sequences)
-    return result[0], result[1]
+    return medians, scaler
+
+
+def transform_sequences(raw: np.ndarray, medians: np.ndarray, scaler: MinMaxScaler) -> np.ndarray:
+    if raw.ndim != 3 or raw.shape[1:] != (10, len(medians)):
+        raise ValueError("Expected ten-bin arrays matching fitted markers.")
+    filled = complete_sequences(raw, medians)
+    values = scaler.transform(filled.reshape(-1, len(medians))).reshape(filled.shape)
+    sequences = np.concatenate((values, np.isfinite(raw)), axis=2).astype(np.float32)
+    if not np.isfinite(sequences).all():
+        raise ValueError("Fold preprocessing produced nonfinite values.")
+    return sequences
+
+
+def fold_sequences(training: np.ndarray, validation: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    medians, scaler = fit_sequence_preprocessor(training)
+    return transform_sequences(training, medians, scaler), transform_sequences(validation, medians, scaler)
 
 
 def biomarker_features(observed: np.ndarray) -> np.ndarray:

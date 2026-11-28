@@ -1183,6 +1183,95 @@ The completed private aggregate report and log are under
 `outputs/mortality-development/supervised-study/`. No test arrays were
 read and no cloud transfer was performed. **No Colab rerun is necessary.**
 
+### Historical test evaluation: completed
+
+The user authorized a fixed comparison of seven models: original three-marker
+autoencoder, five-marker autoencoder, GRU, five-marker L2 logistic regression,
+GRU-D, pretrained supervised LSTM and scratch supervised LSTM. AP and AUROC
+and operating metrics using development-only Youden thresholds were requested.
+The historical test has been inspected in the original experiment and therefore
+is **not** an independent confirmatory cohort.
+
+The seven thresholds have been computed using five patient-grouped
+development out-of-fold predictions, with fold-specific preprocessing and,
+where applicable, fold-specific autoencoder pretraining. Ties use the
+highest finite threshold. The private aggregate thresholds are in
+`outputs/mortality-development/final-thresholds/thresholds.json`, produced by
+[`mortality_final_thresholds.py`](./src/mortality_final_thresholds.py).
+These cutoffs are transferred from cross-fitted models to full-development
+models; their score scales can differ, especially reconstruction errors.
+These threshold choices do not establish clinical utility.
+
+Before accessing test for this evaluation, all seven models and their fitted
+preprocessors were trained on the complete development pool using CPU and
+seed 42 and saved with the fixed thresholds and hashes. The reference
+autoencoders use ten epochs; GRU, GRU-D and supervised LSTMs use 20 supervised
+epochs, with ten pretraining epochs where specified. No test-based selection,
+score reversal, training or threshold adjustment was performed. The original
+train/validation/test patient groups were checked to be disjoint; the original
+development input was reconstructed and matched against the frozen panel.
+Test admissions, patient mappings, outcome and eligibility were checked
+against the same database source manifest. Original markers were reconstructed
+using their masks and training scaler; glucose and pH were extracted using the
+development QC, item/unit and last-valid-row rules.
+
+The historical test has **320 admissions, 314 patients and 28 deaths (8.75%)**.
+The table gives point estimates with the development-frozen thresholds. AP is
+average precision; PPV is precision. Confusion counts are TN/FP/FN/TP.
+
+| Model | AP | AUROC | Sensitivity | Specificity | PPV | NPV | Alerts/100 | TN/FP/FN/TP |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| LSTM AE, 3 markers | 0.166 | 0.598 | 0.250 | 0.836 | 0.127 | 0.921 | 17.2 | 244/48/21/7 |
+| LSTM AE, 5 markers | 0.235 | 0.656 | 0.464 | 0.788 | 0.173 | 0.939 | 23.4 | 230/62/15/13 |
+| GRU | 0.274 | 0.710 | 0.643 | 0.760 | 0.205 | 0.957 | 27.5 | 222/70/10/18 |
+| L2 logistic regression | 0.303 | 0.763 | 0.464 | 0.853 | 0.232 | 0.943 | 17.5 | 249/43/15/13 |
+| GRU-D | 0.276 | 0.710 | 0.607 | 0.781 | 0.210 | 0.954 | 25.3 | 228/64/11/17 |
+| Supervised LSTM, pretrained | 0.238 | 0.711 | 0.321 | 0.914 | 0.265 | 0.934 | 10.6 | 267/25/19/9 |
+| Supervised LSTM, scratch | 0.222 | 0.702 | 0.357 | 0.897 | 0.250 | 0.936 | 12.5 | 262/30/18/10 |
+
+Percentile 95% patient-bootstrap intervals, conditional on the fitted models
+and thresholds, for the two ranking metrics:
+
+| Model | AP 95% CI | AUROC 95% CI |
+|---|---:|---:|
+| LSTM AE, 3 markers | 0.084–0.301 | 0.480–0.710 |
+| LSTM AE, 5 markers | 0.120–0.415 | 0.537–0.773 |
+| GRU | 0.156–0.473 | 0.580–0.827 |
+| L2 logistic regression | 0.167–0.498 | 0.667–0.855 |
+| GRU-D | 0.157–0.475 | 0.583–0.826 |
+| Supervised LSTM, pretrained | 0.137–0.431 | 0.611–0.814 |
+| Supervised LSTM, scratch | 0.128–0.402 | 0.603–0.808 |
+
+Each model used 1,000 resamples of patients, preserving all admissions for a
+sampled patient. All 1,000 replicates contained both classes and had defined
+PPV and NPV for all seven models. Intervals for sensitivity, specificity,
+PPV, NPV, accuracy and alert burden are in the private aggregate JSON.
+These intervals do not include training, model-selection or threshold-selection
+uncertainty; they are not paired tests of differences between models.
+
+The five-marker AE has higher observed AP and AUROC than the three-marker AE
+on this historical set, but the intervals are wide; this does not establish a
+reliable improvement. GRU and GRU-D have similar observed ranking metrics,
+while their frozen operating points produce more alerts than the supervised
+LSTMs. Logistic regression has the highest observed AP and AUROC here; that
+does not establish superiority or replace the article-related LSTM AE as the
+principal method. The supervised models and the unsupervised AE also optimize
+different objectives. Threshold transfer from pooled fold models to a single
+full-development model may shift operating performance. Prevalence affects PPV
+and NPV, and missingness may reflect care practices. The small number of
+deaths, previous inspection of this test and adaptive development make these
+results exploratory, not independent validation or calibrated clinical risk.
+Event time is not verified laboratory-result availability; potential temporal
+leakage remains. **Research only; not for clinical use.**
+
+Implementation: [`mortality_final_fit.py`](./src/mortality_final_fit.py) and
+[`mortality_final_evaluation.py`](./src/mortality_final_evaluation.py).
+Private models and aggregate metrics are in
+`outputs/mortality-development/final-models/` and `final-test/`; permissions
+are 700 for directories and 600 for files. No patient IDs or individual test
+scores are saved in the aggregate report. Only load trusted local joblib files.
+No data was uploaded and no Colab execution is needed for these results.
+
 ### Questions for the authors
 
 The authors have not been contacted as part of this local analysis. To
@@ -1198,18 +1287,11 @@ records or identifiers.
 ## Next decision gate
 
 Keep the **autoencoder LSTM as the principal article-related method** and the
-unchanged AE as the reference: the bounded nested transform/duration/population
-search did not improve its measured performance. Do not silently substitute
-the supervised logistic comparator for the main method. Its experimental
-fixed-`C=1` pipeline and Youden policy remain secondary frozen artifacts.
-
-The fixed development comparison supports shortlisting glucose + pH and
-the combined panel alongside the original reference. For a separate supervised comparison, the no-decay GRU remains the strongest
-candidate measured so far, including the bounded tuning and supervised LSTM
-initialization experiments; retain the same-panel logistic comparator.
-No model is frozen.
-Freeze the final evaluation protocol before opening any test
-data, and distinguish historical test results from independent confirmation.
+supervised models as comparators. Seven models and development-only thresholds
+are frozen and evaluated above; do not use this historical test to retune or
+select a winner. Decide whether to seek a genuinely untouched, independently
+collected cohort and verify laboratory result availability before making any
+confirmatory or prospective claim.
 The temporal-order ablation remains an optional diagnostic, not a completed
 experiment. New predictors are an explicit extension, not recovered article
 details; the endpoint and autoencoder objective remain unchanged.

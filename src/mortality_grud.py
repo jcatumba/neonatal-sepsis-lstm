@@ -25,25 +25,32 @@ BATCH_SIZE = 32
 LEARNING_RATE = 0.001
 
 
-def recurrent_inputs(training: np.ndarray, held: np.ndarray) -> tuple[
-    tuple[torch.Tensor, torch.Tensor, torch.Tensor], tuple[torch.Tensor, torch.Tensor, torch.Tensor]
-]:
-    """Scale observed values using the fitting fold; build causal, bin-index gaps."""
+def recurrent_statistics(training: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     if not np.isfinite(training).any(axis=(0, 1)).all():
         raise ValueError("Every marker needs an observation in the fitting fold.")
     mean = np.nanmean(training, axis=(0, 1))
     spread = np.nanstd(training, axis=(0, 1))
     spread = np.where(spread > 0, spread, 1)
+    return mean, spread
 
-    def encode(raw: np.ndarray) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        mask = np.isfinite(raw)
-        values = np.where(mask, (raw - mean) / spread, 0)
-        gaps = np.zeros_like(values)
-        for step in range(1, raw.shape[1]):
-            gaps[:, step] = 1 + np.where(mask[:, step - 1], 0, gaps[:, step - 1])
-        return torch.from_numpy(values).float(), torch.from_numpy(mask).float(), torch.from_numpy(gaps).float()
 
-    return encode(training), encode(held)
+def encode_recurrent(raw: np.ndarray, mean: np.ndarray, spread: np.ndarray) -> tuple[
+    torch.Tensor, torch.Tensor, torch.Tensor
+]:
+    mask = np.isfinite(raw)
+    values = np.where(mask, (raw - mean) / spread, 0)
+    gaps = np.zeros_like(values)
+    for step in range(1, raw.shape[1]):
+        gaps[:, step] = 1 + np.where(mask[:, step - 1], 0, gaps[:, step - 1])
+    return torch.from_numpy(values).float(), torch.from_numpy(mask).float(), torch.from_numpy(gaps).float()
+
+
+def recurrent_inputs(training: np.ndarray, held: np.ndarray) -> tuple[
+    tuple[torch.Tensor, torch.Tensor, torch.Tensor], tuple[torch.Tensor, torch.Tensor, torch.Tensor]
+]:
+    """Scale observed values using the fitting fold; build causal, bin-index gaps."""
+    mean, spread = recurrent_statistics(training)
+    return encode_recurrent(training, mean, spread), encode_recurrent(held, mean, spread)
 
 
 class MortalityGRU(nn.Module):
@@ -79,10 +86,12 @@ class MortalityGRU(nn.Module):
         return self.classifier(hidden).squeeze(-1)
 
 
-def supervised_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
-                      decay: bool, seed: int, epochs: int, hidden_size: int = HIDDEN) -> np.ndarray:
+def train_supervised_gru(training: np.ndarray, labels: np.ndarray, *,
+                         decay: bool, seed: int, epochs: int, hidden_size: int = HIDDEN
+                         ) -> tuple[MortalityGRU, np.ndarray, np.ndarray]:
     set_seed(seed)
-    fitting, validation = recurrent_inputs(training, held)
+    mean, spread = recurrent_statistics(training)
+    fitting = encode_recurrent(training, mean, spread)
     model = MortalityGRU(training.shape[-1], decay, hidden_size)
     loader = DataLoader(
         TensorDataset(*fitting, torch.as_tensor(labels, dtype=torch.float32)),
@@ -101,8 +110,15 @@ def supervised_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray
             nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
     model.eval()
+    return model, mean, spread
+
+
+def supervised_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
+                      decay: bool, seed: int, epochs: int, hidden_size: int = HIDDEN) -> np.ndarray:
+    model, mean, spread = train_supervised_gru(
+        training, labels, decay=decay, seed=seed, epochs=epochs, hidden_size=hidden_size)
     with torch.no_grad():
-        return model(*validation).numpy()
+        return model(*encode_recurrent(held, mean, spread)).numpy()
 
 
 def summarize(records: list[dict]) -> dict:

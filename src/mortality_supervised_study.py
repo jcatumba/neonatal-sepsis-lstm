@@ -49,16 +49,15 @@ class SupervisedLSTM(nn.Module):
         return self.head(hidden[-1]).squeeze(-1)
 
 
-def lstm_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
-                pretrained: bool, seed: int, supervised_epochs: int = 20) -> np.ndarray:
-    train_x, held_x = fold_sequences(training, held)
+def train_supervised_lstm(train_x: np.ndarray, labels: np.ndarray, *,
+                          pretrained: bool, seed: int, supervised_epochs: int = 20) -> SupervisedLSTM:
     set_seed(seed)
     if pretrained:
         encoder, _ = train_autoencoder(
             train_x, None, MortalityConfig(seed=seed, epochs=10, device_preference="cpu"),
         )
     else:
-        encoder = MortalityAutoencoder(training.shape[2])
+        encoder = MortalityAutoencoder(train_x.shape[2] // 2)
     # Reset the seed so both conditions get identical head initialization and batch order.
     set_seed(seed)
     model = SupervisedLSTM(encoder)
@@ -79,6 +78,14 @@ def lstm_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
             nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
     model.eval()
+    return model
+
+
+def lstm_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
+                pretrained: bool, seed: int, supervised_epochs: int = 20) -> np.ndarray:
+    train_x, held_x = fold_sequences(training, held)
+    model = train_supervised_lstm(train_x, labels, pretrained=pretrained,
+                                  seed=seed, supervised_epochs=supervised_epochs)
     with torch.no_grad():
         return model(torch.from_numpy(held_x)).numpy()
 

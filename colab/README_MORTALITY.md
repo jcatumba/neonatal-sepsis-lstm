@@ -528,6 +528,19 @@ Test is not read. No final model, threshold, or calibrated probabilities
 are exported. The private output is
 `outputs/mortality-development/supervised-study/study.json`.
 
+## Frozen historical test comparison
+
+The seven-model comparison was completed locally: full-development models
+and OOF Youden thresholds were frozen before the historical test was loaded.
+The private fitted bundles and aggregate results are in
+`outputs/mortality-development/final-models/` and `final-test/`.
+See the [review](../Data%20and%20code%20review%20and%20preparation.md#historical-test-evaluation-completed)
+for metrics, confidence intervals and limitations. The test was previously
+inspected, so this is not independent validation. Laboratory event time does
+not prove result availability; these models are for research, not clinical use.
+No Colab run or data upload is required for the completed comparison.
+Never load joblib artifacts from untrusted sources.
+
 ## Troubleshooting
 
 - **Missing path or permission:** verify Drive was mounted with the correct
