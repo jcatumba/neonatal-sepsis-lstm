@@ -1065,6 +1065,124 @@ development export. The private aggregate report and log are under
 `outputs/mortality-development/grud-study/`. No Colab run, final model,
 threshold or test evaluation is needed for this comparison.
 
+### Frozen LSTM encoder with supervised MLP (development only)
+
+The user selected the five-marker panel and a frozen encoder. The previous
+five-marker cross-validation runs did not persist per-fold weights. Instead
+of reusing an encoder exposed to held-fold patients, each of the same five
+patient-disjoint folds recreates the previously trained autoencoder using
+only that fold's fitting admissions: 10 epochs, observed-cell reconstruction
+MSE and the same fold-local imputation and MinMax scaling. The reconstructed
+reference autoencoder's held-fold AP and AUROC match the earlier GRU
+comparison exactly in both timing windows.
+
+After pretraining, the encoder's final 32-dimensional hidden state feeds a
+32-16-8-1 MLP with ReLU and unweighted binary cross-entropy. Its 20 fixed
+epochs use Adam `0.001`, batch size 32 and gradient clipping at 1. The
+encoder remains frozen and the decoder is not used in supervised prediction.
+Only fitting-fold labels train the head. No held fold selects epochs,
+checkpoints, thresholds or preprocessing. The endpoint remains mortality
+during the hospitalization, evaluated at the 24-hour landmark.
+
+| Model | AP, 24h | AUROC, 24h | AP, last bin masked | AUROC, last bin masked |
+|---|---:|---:|---:|---:|
+| LSTM autoencoder | 0.2384 | 0.6713 | 0.2365 | 0.6646 |
+| Frozen LSTM encoder + MLP | 0.0703 | 0.3416 | 0.0721 | 0.3517 |
+| GRU without decay, earlier same-fold run | 0.3575 | 0.7407 | 0.3592 | 0.7326 |
+| Logistic regression, earlier same-fold run | 0.3141 | 0.7220 | 0.3134 | 0.6936 |
+
+These are exploratory fold means, not independent test performance. In the
+main window, encoder+MLP had lower AP than the autoencoder and the GRU in
+all five folds; its AP was below development mortality prevalence (8.64%).
+The sensitivity analysis excluded the last 2.4 hours from **all** models'
+inputs before fitting, and excluded the same two admissions lacking an earlier
+baseline observation (neither died). It produced the same qualitative result,
+but cannot prove real-time laboratory result availability.
+
+The average supervised training loss decreased in every fold, from
+0.4837--0.6106 in the first epoch to 0.2943--0.2957 in the last epoch in
+the main window. Decreasing loss does not guarantee useful ranking: a model
+dominated by the majority class is one possible explanation, not a proven
+diagnosis. The result applies only to this fixed frozen-encoder/head
+configuration; it does not establish that the encoder has no useful
+information or that end-to-end fine-tuning cannot work. Do not reverse
+score direction, tune, or claim independent performance from these folds.
+
+The fixed comparison was run twice, the second time adding only
+training-loss logging; all fold metrics matched exactly. No test arrays were
+read, and no new final model or threshold was saved. The private definitive
+aggregate report is `outputs/mortality-development/encoder-mlp-study-final/study.json`;
+`encoder-mlp-study/` is the earlier run without loss histories. Run
+`python -m src.mortality_encoder_mlp --output-dir <new-private-directory>`
+to reproduce using the existing development export. The current data-driven
+model choice remains exploratory; preserving test for a prespecified final
+comparison and obtaining a separate independent cohort remain necessary.
+**No Colab execution is needed.**
+
+### Supervised LSTM initialization and bounded GRU selection
+
+The approved development-only study compares two supervised LSTMs and a
+small GRU search on the five-marker panel. The endpoint remains mortality
+during the same hospitalization at the 24-hour landmark. The LSTM
+autoencoder remains the separate article-related reference, not replaced
+by the supervised models.
+
+The supervised LSTMs have the same 64/32 encoder, 32-16-8-1 ReLU head,
+20 supervised epochs, Adam 0.001, batch size 32 and gradient clipping at 1.
+One begins from random encoder weights; the other first trains an autoencoder
+for 10 epochs using only the fitting fold, then adjusts **both encoder and
+head** with mortality labels. The head initialization and batch-order seed
+are shared between conditions. Pretraining and supervised preprocessing use
+fold-local past-only fill, training medians and MinMax. Fixed epochs mean
+the held fold never selects a checkpoint.
+
+For the supervised GRU, three fixed configurations were prespecified:
+16 hidden units/20 epochs (reference), 8/20 and 16/10. Each of five
+outer training pools selects by mean AP in three patient-grouped inner
+folds; ties favor the first listed configuration. Each inner fit refits
+its preprocessing. The selected GRU and the fixed reference are evaluated
+on the same outer fold. Sensitivity independently repeats selection after
+masking the final 2.4 hours of laboratory events. All models in each window
+use the same admissions and outer splits. This is a bounded search, not an
+exhaustive optimization.
+
+| Model / procedure | AP, 24h | AUROC, 24h | AP, last bin masked | AUROC, last bin masked |
+|---|---:|---:|---:|---:|
+| Supervised LSTM, pretrained | 0.3016 | 0.6958 | 0.2303 | 0.6141 |
+| Supervised LSTM, scratch | 0.2506 | 0.6810 | 0.2568 | 0.6259 |
+| Fixed GRU reference | 0.3575 | 0.7407 | 0.3592 | 0.7326 |
+| Inner-selected GRU procedure | 0.3575 | 0.7407 | 0.3592 | 0.7326 |
+| Five-marker LSTM autoencoder, prior matched-fold run | 0.2384 | 0.6713 | 0.2365 | 0.6646 |
+
+These are exploratory outer-fold means. Pretraining increased mean LSTM AP
+by 0.0510 in the 24-hour comparison, with improvement in three of five
+folds; in the sensitivity analysis the difference was -0.0265, with
+improvement in two folds. Thus the apparent benefit was **not consistent**
+across these analyses; the sensitivity analysis excludes two admissions
+without an earlier baseline observation, neither a death. It is not a
+matched causal estimate of the effect of the time cutoff.
+
+The inner GRU selection retained the reference in all five outer folds in
+both windows. Consequently the selected procedure exactly reproduced the
+fixed reference's metrics; the narrower search did **not** improve it.
+The fixed GRU outer metrics also match the earlier GRU study on every fold,
+and both reports have the same development-array digest.
+
+No transformer was trained. Given the stable GRU reference, limited events,
+previous adaptation to these development folds and lack of an independent
+cohort, defer a transformer unless it serves a separately specified
+research question and validation budget. The above results do not prove
+the GRU is superior, that pretraining cannot help, or that a transformer
+would fail. These folds informed previous decisions; nested tuning prevents
+the current inner search from seeing its outer fold but does not erase
+prior adaptive selection. No independent confirmation, calibration,
+operating threshold or final model was produced.
+
+Implementation is [`mortality_supervised_study.py`](./src/mortality_supervised_study.py).
+The completed private aggregate report and log are under
+`outputs/mortality-development/supervised-study/`. No test arrays were
+read and no cloud transfer was performed. **No Colab rerun is necessary.**
+
 ### Questions for the authors
 
 The authors have not been contacted as part of this local analysis. To
@@ -1086,9 +1204,10 @@ the supervised logistic comparator for the main method. Its experimental
 fixed-`C=1` pipeline and Youden policy remain secondary frozen artifacts.
 
 The fixed development comparison supports shortlisting glucose + pH and
-the combined panel alongside the original reference. For a separate supervised
-comparison, prefer the simpler no-decay GRU over GRU-D on current evidence
-and retain the same-panel logistic comparator. No model is frozen.
+the combined panel alongside the original reference. For a separate supervised comparison, the no-decay GRU remains the strongest
+candidate measured so far, including the bounded tuning and supervised LSTM
+initialization experiments; retain the same-panel logistic comparator.
+No model is frozen.
 Freeze the final evaluation protocol before opening any test
 data, and distinguish historical test results from independent confirmation.
 The temporal-order ablation remains an optional diagnostic, not a completed

@@ -490,6 +490,44 @@ but learned decay did not consistently improve the simpler control. See the
 [comparison results](../Data%20and%20code%20review%20and%20preparation.md#supervised-gru-d-comparison-development-only).
 No Colab execution, upload or test access is needed.
 
+## Frozen LSTM encoder and supervised MLP
+
+The separate development-only experiment pretrains the five-marker
+autoencoder anew within each patient-grouped fitting fold, freezes its
+32-dimensional encoder and trains an MLP head on fitting-fold mortality.
+The decoder is not part of supervised prediction. This avoids reusing an
+encoder that has seen a validation patient. Repeat locally with:
+
+```bash
+python -m src.mortality_encoder_mlp --output-dir outputs/mortality-development/encoder-mlp-repeat
+```
+
+Choose a new private output directory. The completed run did not outperform
+the autoencoder or the supervised GRU; the
+[review](../Data%20and%20code%20review%20and%20preparation.md#frozen-lstm-encoder-with-supervised-mlp-development-only)
+reports both timing windows and limitations. No test arrays, Colab run, final
+model or threshold are involved.
+
+## Supervised LSTM and bounded GRU study
+
+Run `python -m src.mortality_supervised_study` locally on the existing
+development-only panel export; choose a new `--output-dir` for reruns.
+The same five variables and patient-disjoint outer folds are used for:
+
+- Supervised LSTM trained from scratch versus the same architecture initialized
+  by fold-local autoencoder pretraining. Both train the encoder and MLP head.
+- The fixed GRU reference versus a procedure selecting among three fixed GRUs
+  by mean AP in three patient-grouped inner folds. The candidates are
+  `(hidden units, epochs)`: `(16, 20)`, `(8, 20)` and `(16, 10)`.
+
+All preprocessing and pretraining are fitted within each fitting fold.
+The study separately repeats the process masking the last 2.4 hours of lab
+events; this buffer cannot prove the result was available at prediction time.
+Outer folds are exploratory because they have informed earlier decisions.
+Test is not read. No final model, threshold, or calibrated probabilities
+are exported. The private output is
+`outputs/mortality-development/supervised-study/study.json`.
+
 ## Troubleshooting
 
 - **Missing path or permission:** verify Drive was mounted with the correct

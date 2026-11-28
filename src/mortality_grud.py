@@ -49,11 +49,11 @@ def recurrent_inputs(training: np.ndarray, held: np.ndarray) -> tuple[
 class MortalityGRU(nn.Module):
     """GRU with optional GRU-D input and hidden-state decay on normalized inputs."""
 
-    def __init__(self, markers: int, decay: bool):
+    def __init__(self, markers: int, decay: bool, hidden_size: int = HIDDEN):
         super().__init__()
-        self.cell = nn.GRUCell(2 * markers, HIDDEN)
-        self.classifier = nn.Linear(HIDDEN, 1)
-        self.hidden_decay = nn.Linear(markers, HIDDEN) if decay else None
+        self.cell = nn.GRUCell(2 * markers, hidden_size)
+        self.classifier = nn.Linear(hidden_size, 1)
+        self.hidden_decay = nn.Linear(markers, hidden_size) if decay else None
         self.input_rate = nn.Parameter(torch.full((markers,), 0.1)) if decay else None
         self.input_offset = nn.Parameter(torch.zeros(markers)) if decay else None
         if self.hidden_decay is not None:
@@ -61,7 +61,7 @@ class MortalityGRU(nn.Module):
             nn.init.zeros_(self.hidden_decay.bias)
 
     def forward(self, values: torch.Tensor, mask: torch.Tensor, gaps: torch.Tensor) -> torch.Tensor:
-        hidden = values.new_zeros((len(values), HIDDEN))
+        hidden = values.new_zeros((len(values), self.cell.hidden_size))
         last = torch.zeros_like(values[:, 0])
         input_factor = hidden_factor = None
         if self.hidden_decay is not None and self.input_rate is not None and self.input_offset is not None:
@@ -80,10 +80,10 @@ class MortalityGRU(nn.Module):
 
 
 def supervised_scores(training: np.ndarray, labels: np.ndarray, held: np.ndarray, *,
-                      decay: bool, seed: int, epochs: int) -> np.ndarray:
+                      decay: bool, seed: int, epochs: int, hidden_size: int = HIDDEN) -> np.ndarray:
     set_seed(seed)
     fitting, validation = recurrent_inputs(training, held)
-    model = MortalityGRU(training.shape[-1], decay)
+    model = MortalityGRU(training.shape[-1], decay, hidden_size)
     loader = DataLoader(
         TensorDataset(*fitting, torch.as_tensor(labels, dtype=torch.float32)),
         batch_size=BATCH_SIZE, shuffle=True, generator=torch.Generator().manual_seed(seed),

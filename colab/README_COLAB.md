@@ -4,6 +4,8 @@ This guide covers the synthetic sepsis demo. For the PICDB mortality study,
 use the separate [mortality notebook and instructions](README_MORTALITY.md).
 The [expanded mortality panel comparison](README_MORTALITY.md#comparing-fixed-panels-on-development-only)
 and [GRU-D comparison](README_MORTALITY.md#comparing-gru-d-on-development-only)
+and [frozen-encoder MLP experiment](README_MORTALITY.md#frozen-lstm-encoder-and-supervised-mlp)
+and [supervised LSTM / bounded GRU study](README_MORTALITY.md#supervised-lstm-and-bounded-gru-study)
 run locally without test data. Do not rerun the mortality notebook to select
 candidates.
 
