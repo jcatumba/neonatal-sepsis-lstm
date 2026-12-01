@@ -58,6 +58,70 @@ development admissions only. It documents quality/availability constraints
 before any extension of the main mortality autoencoder; no new model or
 test evaluation is performed.
 
+## Local mortality presentation demo
+
+The local [Streamlit demo](demo/app.py) compares the frozen GRU-D and
+pretrained supervised LSTM on five illustrative cases. It requires the
+private development-fitted models and the local synthetic cases; it does not
+connect to PostgreSQL, access the historical test or upload data. From the
+project root, create a Python 3.12 virtual environment and install the
+[demo dependencies](demo/requirements.txt):
+
+```bash
+python3.12 -m venv .venv-demo
+.venv-demo/bin/python --version  # verify Python 3.12
+.venv-demo/bin/python -m pip install -r demo/requirements.txt
+.venv-demo/bin/python -m src.mortality_demo  # only if the original cases have not been generated
+.venv-demo/bin/python -m src.mortality_demo --high-coverage  # only if these cases have not been generated
+.venv-demo/bin/python -m streamlit run demo/app.py
+```
+
+These commands are for Linux/macOS. Do not use the system `python` if it points
+to Python 3.14: the pinned NumPy version may be built from source and fail.
+Install Python 3.12 first if `python3.12` is unavailable.
+
+The generator refuses to overwrite an existing output directory. It fits an
+empirical Gaussian copula with Ledoit-Wolf covariance shrinkage on a grouped
+development subset; simulated values and observation masks are generated
+jointly, with empirical observed-value marginals for each marker and bin. The
+second original case deliberately removes observations from the first. The
+three additional cases have 35, 38 and 40 of 50 possible cells populated. The
+same copula generates their values and observation scores, but their masks are
+forced to the requested counts by ranking those scores against fitting
+frequencies. Thus their coverage is atypical and they are not representative
+patients. Their first eligible instances are selected without consulting
+outcomes or model predictions, subject to a distance heuristic and at least one
+observation per marker. Aggregate diagnostics for these forced-coverage draws
+are saved separately in `outputs/mortality-development/presentation-demo-high-coverage/quality.json`;
+they are exploratory and do not establish clinical realism or model validity.
+
+None of the cases has a known outcome. The interface permits editing fictitious
+measurements by time interval and allows blank fields; never enter real patient
+information. Bilirubin and creatinine use µmol/L and glucose uses mmol/L, as in
+the models; the interface does not use adult normal ranges or claim that basic
+input bounds are neonatal clinical ranges. Edits invalidate previous results.
+The generator chooses the first original pair satisfying a
+nearest-neighbor distance heuristic against both fitting and held-out development
+admissions, not model predictions. Its private
+diagnostic JSON compares pooled marginal KS distances, observation rates,
+adjacent-bin and cross-marker Spearman correlations to held-out development;
+this reference also informed a generator revision and is not independent
+validation. Sparse adjacent observations can make correlations unstable.
+The distance check is not a formal privacy guarantee, and neither synthetic
+realism nor clinical validity is established. The fitted models, generated
+cases and diagnostics remain under ignored private `outputs/`; never load
+untrusted joblib files or enter real patient information. See the
+[historical comparison and limitations](Data%20and%20code%20review%20and%20preparation.md#historical-test-evaluation-completed).
+Scores are logits, not calibrated risk probabilities; model-specific thresholds
+were selected on development and their transfer to full-data fits is uncertain.
+The interface does not show risk percentages or clinical risk categories, and
+agreement relative to the models' separate thresholds is not clinical consensus.
+For each fictitious case it explains whether the model's research threshold
+classifies its signal as positive or not positive for hospital mortality;
+neither result establishes or rules out an outcome. No individual feature
+attribution has been validated.
+The demo is research only, not for clinical use.
+
 ## Run in Google Colab
 
 The following section describes the separate **synthetic sepsis demo**, not
