@@ -1,0 +1,26 @@
+{
+  "features": [
+    "lactate",
+    "total_bilirubin",
+    "creatinine",
+    "lactate_observed",
+    "total_bilirubin_observed",
+    "creatinine_observed"
+  ],
+  "bin_seconds": 8640,
+  "training_observation_medians": [
+    2.7,
+    74.0,
+    78.0
+  ],
+  "training_scaler_data_min": [
+    0.2,
+    0.0,
+    14.0
+  ],
+  "training_scaler_data_max": [
+    30.0,
+    828.0,
+    486.0
+  ]
+}

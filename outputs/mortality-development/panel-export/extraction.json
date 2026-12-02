@@ -1,0 +1,63 @@
+{
+  "development_source_arrays_sha256": "2f73b763ea508a02bb33cbac271df31014592425c936cb6163ab67c349041721",
+  "export_sha256": "1d033ffa6fe5a9088b3be70680b36b0f7932cd7f750f12876cf382ea30dee6d8",
+  "test_accessed": false,
+  "admissions": 1817,
+  "baseline_unchanged": true,
+  "extra_variables": {
+    "glucose_gas": {
+      "codes": [
+        "5223"
+      ],
+      "units": [
+        "mmol/L"
+      ],
+      "source_events": 4692,
+      "retained_events": 4563,
+      "zero_events_excluded": 0,
+      "observed_bins": 4305,
+      "admissions_any": 1796
+    },
+    "ph_gas": {
+      "codes": [
+        "5237"
+      ],
+      "units": [
+        ""
+      ],
+      "source_events": 4707,
+      "retained_events": 4707,
+      "zero_events_excluded": 0,
+      "observed_bins": 4425,
+      "admissions_any": 1803
+    },
+    "platelets": {
+      "codes": [
+        "5129"
+      ],
+      "units": [
+        "\u00d710^9/L"
+      ],
+      "source_events": 2510,
+      "retained_events": 2506,
+      "zero_events_excluded": 4,
+      "observed_bins": 2470,
+      "admissions_any": 1727
+    },
+    "wbc": {
+      "codes": [
+        "5141"
+      ],
+      "units": [
+        "\u00d710^9/L"
+      ],
+      "source_events": 2505,
+      "retained_events": 2504,
+      "zero_events_excluded": 1,
+      "observed_bins": 2468,
+      "admissions_any": 1727
+    }
+  },
+  "qc": "Exact approved units; finite uncensored numerical values; zero platelets/WBC excluded before binning; no clipping or learned cleaning.",
+  "timing": "Laboratory event time proxy, not verified result availability."
+}

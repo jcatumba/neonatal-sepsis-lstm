@@ -1,0 +1,18 @@
+{
+  "auroc": 1.0,
+  "auprc": 1.0,
+  "sensitivity": 1.0,
+  "specificity": 0.9,
+  "confusion_matrix": [
+    [
+      9,
+      1
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "threshold": 0.2572897672653198,
+  "test_sequences": 16
+}

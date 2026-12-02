@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "batch_size": 32,
+  "seq_len": 24,
+  "latent_dim": 16,
+  "hidden_dim": 32,
+  "num_layers": 2,
+  "dropout": 0.2,
+  "epochs": 20,
+  "learning_rate": 0.001,
+  "patience": 5,
+  "threshold_percentile": 95.0,
+  "device_preference": "cuda",
+  "fast_dev_run": true,
+  "output_dir": "/home/jorge/Documentos/Andes/202620/An\u00e1lisis Deep Learning/Proyecto/proyrepo/outputs/neonatal-sepsis",
+  "drive_output_dir": null
+}

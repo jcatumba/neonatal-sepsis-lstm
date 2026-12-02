@@ -1,0 +1,8 @@
+{
+  "input_dim": 8,
+  "hidden_dim": 32,
+  "latent_dim": 16,
+  "seq_len": 24,
+  "num_layers": 2,
+  "dropout": 0.2
+}

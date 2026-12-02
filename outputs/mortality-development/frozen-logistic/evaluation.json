@@ -1,0 +1,276 @@
+{
+  "evaluation": "development_only_nested_patient_grouped_youden_fixed_C1",
+  "test_accessed": false,
+  "admissions": 1817,
+  "patients": 1778,
+  "deaths": 157,
+  "prevalence": 0.0864061640066043,
+  "c": 1.0,
+  "seed": 42,
+  "outer_splits": 5,
+  "inner_splits": 3,
+  "outer_oof_coverage": {
+    "min": 1,
+    "max": 1
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fitting_admissions": 1452,
+      "fitting_patients": 1422,
+      "validation_admissions": 365,
+      "validation_patients": 356,
+      "validation_deaths": 32,
+      "threshold": 0.10153132394491407,
+      "metrics": {
+        "auroc": 0.7559121621621622,
+        "average_precision": 0.3313999220373884,
+        "sensitivity": 0.59375,
+        "specificity": 0.8258258258258259,
+        "precision": 0.24675324675324675,
+        "accuracy": 0.8054794520547945,
+        "confusion_matrix": [
+          [
+            275,
+            58
+          ],
+          [
+            13,
+            19
+          ]
+        ],
+        "negative_predictive_value": 0.9548611111111112,
+        "alert_count": 77,
+        "alerts_per_100": 21.095890410958905,
+        "undefined_metrics": {},
+        "brier_score": 0.07034837944785241
+      }
+    },
+    {
+      "fold": 2,
+      "fitting_admissions": 1451,
+      "fitting_patients": 1422,
+      "validation_admissions": 366,
+      "validation_patients": 356,
+      "validation_deaths": 32,
+      "threshold": 0.10716867728046342,
+      "metrics": {
+        "auroc": 0.6388473053892215,
+        "average_precision": 0.22344663624199776,
+        "sensitivity": 0.40625,
+        "specificity": 0.8293413173652695,
+        "precision": 0.18571428571428572,
+        "accuracy": 0.7923497267759563,
+        "confusion_matrix": [
+          [
+            277,
+            57
+          ],
+          [
+            19,
+            13
+          ]
+        ],
+        "negative_predictive_value": 0.9358108108108109,
+        "alert_count": 70,
+        "alerts_per_100": 19.12568306010929,
+        "undefined_metrics": {},
+        "brier_score": 0.07738737568121078
+      }
+    },
+    {
+      "fold": 3,
+      "fitting_admissions": 1453,
+      "fitting_patients": 1422,
+      "validation_admissions": 364,
+      "validation_patients": 356,
+      "validation_deaths": 31,
+      "threshold": 0.09306392174661464,
+      "metrics": {
+        "auroc": 0.6983435047951178,
+        "average_precision": 0.2857605963292714,
+        "sensitivity": 0.5161290322580645,
+        "specificity": 0.7807807807807807,
+        "precision": 0.1797752808988764,
+        "accuracy": 0.7582417582417582,
+        "confusion_matrix": [
+          [
+            260,
+            73
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "negative_predictive_value": 0.9454545454545454,
+        "alert_count": 89,
+        "alerts_per_100": 24.45054945054945,
+        "undefined_metrics": {},
+        "brier_score": 0.07305909244234401
+      }
+    },
+    {
+      "fold": 4,
+      "fitting_admissions": 1456,
+      "fitting_patients": 1423,
+      "validation_admissions": 361,
+      "validation_patients": 355,
+      "validation_deaths": 31,
+      "threshold": 0.10307347465760304,
+      "metrics": {
+        "auroc": 0.7532746823069404,
+        "average_precision": 0.3291603352781256,
+        "sensitivity": 0.3870967741935484,
+        "specificity": 0.8515151515151516,
+        "precision": 0.19672131147540983,
+        "accuracy": 0.8116343490304709,
+        "confusion_matrix": [
+          [
+            281,
+            49
+          ],
+          [
+            19,
+            12
+          ]
+        ],
+        "negative_predictive_value": 0.9366666666666666,
+        "alert_count": 61,
+        "alerts_per_100": 16.897506925207757,
+        "undefined_metrics": {},
+        "brier_score": 0.06868175415944103
+      }
+    },
+    {
+      "fold": 5,
+      "fitting_admissions": 1456,
+      "fitting_patients": 1423,
+      "validation_admissions": 361,
+      "validation_patients": 355,
+      "validation_deaths": 31,
+      "threshold": 0.08820110207892017,
+      "metrics": {
+        "auroc": 0.603225806451613,
+        "average_precision": 0.21516222379184635,
+        "sensitivity": 0.4838709677419355,
+        "specificity": 0.7363636363636363,
+        "precision": 0.14705882352941177,
+        "accuracy": 0.7146814404432132,
+        "confusion_matrix": [
+          [
+            243,
+            87
+          ],
+          [
+            16,
+            15
+          ]
+        ],
+        "negative_predictive_value": 0.9382239382239382,
+        "alert_count": 102,
+        "alerts_per_100": 28.25484764542936,
+        "undefined_metrics": {},
+        "brier_score": 0.07618374320874759
+      }
+    }
+  ],
+  "fold_summary": {
+    "sensitivity": {
+      "fold_mean": 0.4774193548387097,
+      "fold_standard_deviation": 0.08410726348117244,
+      "valid_folds": 5
+    },
+    "specificity": {
+      "fold_mean": 0.8047653423701329,
+      "fold_standard_deviation": 0.04606278254913988,
+      "valid_folds": 5
+    },
+    "precision": {
+      "fold_mean": 0.19120458967424608,
+      "fold_standard_deviation": 0.036144531840521,
+      "valid_folds": 5
+    },
+    "negative_predictive_value": {
+      "fold_mean": 0.9422034144534145,
+      "fold_standard_deviation": 0.008033435222730577,
+      "valid_folds": 5
+    },
+    "alerts_per_100": {
+      "fold_mean": 21.96489549845095,
+      "fold_standard_deviation": 4.478746968885884,
+      "valid_folds": 5
+    },
+    "accuracy": {
+      "fold_mean": 0.7764773453092386,
+      "fold_standard_deviation": 0.040250279793024056,
+      "valid_folds": 5
+    },
+    "average_precision": {
+      "fold_mean": 0.2769859427357259,
+      "fold_standard_deviation": 0.055786809574885306,
+      "valid_folds": 5
+    },
+    "auroc": {
+      "fold_mean": 0.689920692221011,
+      "fold_standard_deviation": 0.06812495871099486,
+      "valid_folds": 5
+    },
+    "brier_score": {
+      "fold_mean": 0.07313206898791916,
+      "fold_standard_deviation": 0.0037074218032311446,
+      "valid_folds": 5
+    }
+  },
+  "pooled_outer_metrics": {
+    "auroc": 0.6853196224387998,
+    "average_precision": 0.25644636151080935,
+    "sensitivity": 0.47770700636942676,
+    "specificity": 0.8048192771084337,
+    "precision": 0.18796992481203006,
+    "accuracy": 0.7765547605943863,
+    "confusion_matrix": [
+      [
+        1336,
+        324
+      ],
+      [
+        82,
+        75
+      ]
+    ],
+    "negative_predictive_value": 0.9421720733427362,
+    "alert_count": 399,
+    "alerts_per_100": 21.959273527793066,
+    "undefined_metrics": {},
+    "brier_score": 0.07313753010276203
+  },
+  "frozen_threshold": 0.07646250931594001,
+  "protocol": {
+    "outer_threshold": "Youden_on_inner_patient_grouped_OOF_within_outer_training_only",
+    "preprocessing": "refit_imputation_indicators_and_scaling_in_every_fit",
+    "inner_seed": "seed_plus_outer_fold_number_starting_at_1",
+    "comparison": "probability_greater_than_or_equal_to_threshold",
+    "tie_break": "highest_finite_threshold",
+    "frozen_threshold": "Youden_on_pooled_full_development_outer_OOF_probabilities",
+    "pooled_outer_metrics": "fold_specific_inner_selected_thresholds_not_frozen_threshold",
+    "frozen_model_performance": "not_estimated_no_independent_validation",
+    "calibration": "none_added",
+    "uncertainty": "fold_SD_not_a_confidence_interval_undefined_rates_explicit",
+    "interpretation": "research_only_exploratory_after_development_model_selection"
+  },
+  "input_sha256": "476517a3b8753e5283ce1018874f17caee5fdc3fd7b5f159dbf87d2fc4c8ea75",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.1",
+    "joblib": "1.5.1"
+  },
+  "implementation_sha256": {
+    "mortality_operating_point.py": "deb3841b0599c1ea72580abb7723f11f21b8532aecdda52e482d414209ca8db2",
+    "mortality_comparison.py": "d97dadb46b8564cdb9fab7eaa12084b61df29da13cab2ebfab4957dd251999e1",
+    "mortality_development.py": "2c253a68ada271179af198f363e3827accdc08e262ddfb400f219ad8ac9ebd62",
+    "mortality_eval.py": "72fb5fa96e1ac254155065d5865aa51b9719e48125dad7fc31f327ad8a97c978",
+    "mortality_logistic.py": "f1737ee7017db862e402f24c3249d57f5787071ccb683f79c095df407bb5ca5b"
+  }
+}

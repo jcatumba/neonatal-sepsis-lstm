@@ -1,0 +1,893 @@
+{
+  "analysis": "development_only_descriptive_temporal_information_audit",
+  "test_accessed": false,
+  "training_performed": false,
+  "admissions": 1817,
+  "patients": 1778,
+  "deaths": 157,
+  "steps": 10,
+  "bin_seconds": 8640,
+  "populations": {
+    "overall": {
+      "admissions": 1817,
+      "patients": 1778,
+      "input_origins": {
+        "total_cells": 54510,
+        "observed_cells": 11017,
+        "forward_fill_cells": 30322,
+        "initial_median_cells": 13171,
+        "observed_fraction": 0.20210970464135022,
+        "forward_fill_fraction": 0.5562649055219225,
+        "initial_median_fraction": 0.2416253898367272
+      },
+      "observed_cells_per_admission": {
+        "n": 1817,
+        "quantiles": {
+          "min": 1.0,
+          "p25": 4.0,
+          "median": 6.0,
+          "p75": 8.0,
+          "p95": 11.0,
+          "max": 21.0
+        }
+      },
+      "occupied_time_bins_per_admission_histogram": [
+        0,
+        136,
+        612,
+        482,
+        307,
+        168,
+        62,
+        27,
+        17,
+        5,
+        1
+      ],
+      "admissions_with_no_marker_repeated": 150,
+      "admissions_with_repeated_markers_at_least": {
+        "1": 1667,
+        "2": 1198,
+        "3": 69
+      },
+      "admissions_with_varying_markers_at_least": {
+        "1": 1663,
+        "2": 1172,
+        "3": 68
+      },
+      "admissions_with_adjacent_observations_of_any_marker": 696,
+      "markers": {
+        "lactate": {
+          "input_origins": {
+            "total_cells": 18170,
+            "observed_cells": 4387,
+            "forward_fill_cells": 13192,
+            "initial_median_cells": 591,
+            "observed_fraction": 0.2414419372592185,
+            "forward_fill_fraction": 0.7260319207484865,
+            "initial_median_fraction": 0.03252614199229499
+          },
+          "observed_admissions_per_bin": [
+            1489,
+            501,
+            346,
+            308,
+            252,
+            230,
+            270,
+            285,
+            354,
+            352
+          ],
+          "occupied_bin_count_histogram": [
+            13,
+            571,
+            520,
+            351,
+            208,
+            84,
+            36,
+            23,
+            6,
+            4,
+            1
+          ],
+          "admissions_with_any_measurement": 1804,
+          "admissions_with_repeated_bins": 1233,
+          "admissions_with_at_least_three_bins": 713,
+          "admissions_with_numerically_varying_measurements": 1209,
+          "admissions_with_constant_repeated_measurements": 24,
+          "adjacent_observed_bin_pairs": 737,
+          "admissions_with_adjacent_observed_bins": 454,
+          "successive_occupied_bin_pairs": 2583,
+          "occupied_bin_separation_histogram": [
+            737,
+            595,
+            379,
+            245,
+            181,
+            138,
+            113,
+            122,
+            73
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 2583,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 13192,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 4.2,
+              "median": 7.2,
+              "p75": 12.0,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          }
+        },
+        "total_bilirubin": {
+          "input_origins": {
+            "total_cells": 18170,
+            "observed_cells": 5020,
+            "forward_fill_cells": 12396,
+            "initial_median_cells": 754,
+            "observed_fraction": 0.2762795817281233,
+            "forward_fill_fraction": 0.6822234452394056,
+            "initial_median_fraction": 0.04149697303247111
+          },
+          "observed_admissions_per_bin": [
+            1462,
+            478,
+            300,
+            289,
+            270,
+            307,
+            367,
+            670,
+            563,
+            314
+          ],
+          "occupied_bin_count_histogram": [
+            11,
+            184,
+            733,
+            467,
+            247,
+            109,
+            38,
+            19,
+            6,
+            3,
+            0
+          ],
+          "admissions_with_any_measurement": 1806,
+          "admissions_with_repeated_bins": 1622,
+          "admissions_with_at_least_three_bins": 889,
+          "admissions_with_numerically_varying_measurements": 1616,
+          "admissions_with_constant_repeated_measurements": 6,
+          "adjacent_observed_bin_pairs": 906,
+          "admissions_with_adjacent_observed_bins": 591,
+          "successive_occupied_bin_pairs": 3214,
+          "occupied_bin_separation_histogram": [
+            906,
+            595,
+            396,
+            276,
+            270,
+            222,
+            337,
+            181,
+            31
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 3214,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 7.2,
+              "p75": 12.0,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 12396,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 16.8,
+              "max": 21.6
+            }
+          }
+        },
+        "creatinine": {
+          "input_origins": {
+            "total_cells": 18170,
+            "observed_cells": 1610,
+            "forward_fill_cells": 4734,
+            "initial_median_cells": 11826,
+            "observed_fraction": 0.08860759493670886,
+            "forward_fill_fraction": 0.26053935057787564,
+            "initial_median_fraction": 0.6508530544854155
+          },
+          "observed_admissions_per_bin": [
+            79,
+            94,
+            52,
+            41,
+            87,
+            148,
+            190,
+            509,
+            343,
+            67
+          ],
+          "occupied_bin_count_histogram": [
+            299,
+            1439,
+            67,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "admissions_with_any_measurement": 1518,
+          "admissions_with_repeated_bins": 79,
+          "admissions_with_at_least_three_bins": 12,
+          "admissions_with_numerically_varying_measurements": 78,
+          "admissions_with_constant_repeated_measurements": 1,
+          "adjacent_observed_bin_pairs": 18,
+          "admissions_with_adjacent_observed_bins": 18,
+          "successive_occupied_bin_pairs": 92,
+          "occupied_bin_separation_histogram": [
+            18,
+            9,
+            5,
+            9,
+            9,
+            15,
+            20,
+            6,
+            1
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 92,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 4.8,
+              "median": 12.0,
+              "p75": 16.8,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 4734,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 16.8,
+              "max": 21.6
+            }
+          }
+        }
+      }
+    },
+    "survival_admissions": {
+      "admissions": 1660,
+      "patients": 1624,
+      "input_origins": {
+        "total_cells": 49800,
+        "observed_cells": 9741,
+        "forward_fill_cells": 27861,
+        "initial_median_cells": 12198,
+        "observed_fraction": 0.19560240963855421,
+        "forward_fill_fraction": 0.5594578313253012,
+        "initial_median_fraction": 0.24493975903614457
+      },
+      "observed_cells_per_admission": {
+        "n": 1660,
+        "quantiles": {
+          "min": 1.0,
+          "p25": 4.0,
+          "median": 6.0,
+          "p75": 7.0,
+          "p95": 10.0,
+          "max": 21.0
+        }
+      },
+      "occupied_time_bins_per_admission_histogram": [
+        0,
+        130,
+        585,
+        449,
+        279,
+        143,
+        49,
+        16,
+        5,
+        3,
+        1
+      ],
+      "admissions_with_no_marker_repeated": 142,
+      "admissions_with_repeated_markers_at_least": {
+        "1": 1518,
+        "2": 1073,
+        "3": 50
+      },
+      "admissions_with_varying_markers_at_least": {
+        "1": 1514,
+        "2": 1049,
+        "3": 49
+      },
+      "admissions_with_adjacent_observations_of_any_marker": 592,
+      "markers": {
+        "lactate": {
+          "input_origins": {
+            "total_cells": 16600,
+            "observed_cells": 3826,
+            "forward_fill_cells": 12217,
+            "initial_median_cells": 557,
+            "observed_fraction": 0.2304819277108434,
+            "forward_fill_fraction": 0.7359638554216867,
+            "initial_median_fraction": 0.03355421686746988
+          },
+          "observed_admissions_per_bin": [
+            1359,
+            441,
+            293,
+            265,
+            214,
+            188,
+            230,
+            234,
+            308,
+            294
+          ],
+          "occupied_bin_count_histogram": [
+            13,
+            547,
+            486,
+            323,
+            182,
+            69,
+            23,
+            13,
+            1,
+            2,
+            1
+          ],
+          "admissions_with_any_measurement": 1647,
+          "admissions_with_repeated_bins": 1100,
+          "admissions_with_at_least_three_bins": 614,
+          "admissions_with_numerically_varying_measurements": 1078,
+          "admissions_with_constant_repeated_measurements": 22,
+          "adjacent_observed_bin_pairs": 562,
+          "admissions_with_adjacent_observed_bins": 374,
+          "successive_occupied_bin_pairs": 2179,
+          "occupied_bin_separation_histogram": [
+            562,
+            490,
+            332,
+            219,
+            167,
+            126,
+            104,
+            113,
+            66
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 2179,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 7.2,
+              "p75": 12.0,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 12217,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 4.8,
+              "median": 7.2,
+              "p75": 12.0,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          }
+        },
+        "total_bilirubin": {
+          "input_origins": {
+            "total_cells": 16600,
+            "observed_cells": 4467,
+            "forward_fill_cells": 11444,
+            "initial_median_cells": 689,
+            "observed_fraction": 0.2690963855421687,
+            "forward_fill_fraction": 0.6893975903614458,
+            "initial_median_fraction": 0.04150602409638554
+          },
+          "observed_admissions_per_bin": [
+            1334,
+            425,
+            260,
+            252,
+            233,
+            257,
+            325,
+            603,
+            510,
+            268
+          ],
+          "occupied_bin_count_histogram": [
+            10,
+            169,
+            695,
+            431,
+            224,
+            89,
+            26,
+            12,
+            2,
+            2,
+            0
+          ],
+          "admissions_with_any_measurement": 1650,
+          "admissions_with_repeated_bins": 1481,
+          "admissions_with_at_least_three_bins": 786,
+          "admissions_with_numerically_varying_measurements": 1475,
+          "admissions_with_constant_repeated_measurements": 6,
+          "adjacent_observed_bin_pairs": 740,
+          "admissions_with_adjacent_observed_bins": 509,
+          "successive_occupied_bin_pairs": 2817,
+          "occupied_bin_separation_histogram": [
+            740,
+            510,
+            347,
+            251,
+            245,
+            207,
+            314,
+            172,
+            31
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 2817,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 7.2,
+              "p75": 14.4,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 11444,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 16.8,
+              "max": 21.6
+            }
+          }
+        },
+        "creatinine": {
+          "input_origins": {
+            "total_cells": 16600,
+            "observed_cells": 1448,
+            "forward_fill_cells": 4200,
+            "initial_median_cells": 10952,
+            "observed_fraction": 0.0872289156626506,
+            "forward_fill_fraction": 0.25301204819277107,
+            "initial_median_fraction": 0.6597590361445783
+          },
+          "observed_admissions_per_bin": [
+            63,
+            78,
+            46,
+            39,
+            78,
+            128,
+            171,
+            473,
+            312,
+            60
+          ],
+          "occupied_bin_count_histogram": [
+            280,
+            1320,
+            53,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "admissions_with_any_measurement": 1380,
+          "admissions_with_repeated_bins": 60,
+          "admissions_with_at_least_three_bins": 7,
+          "admissions_with_numerically_varying_measurements": 59,
+          "admissions_with_constant_repeated_measurements": 1,
+          "adjacent_observed_bin_pairs": 11,
+          "admissions_with_adjacent_observed_bins": 11,
+          "successive_occupied_bin_pairs": 68,
+          "occupied_bin_separation_histogram": [
+            11,
+            7,
+            2,
+            9,
+            8,
+            12,
+            14,
+            4,
+            1
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 68,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 4.8,
+              "median": 12.0,
+              "p75": 16.8,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 4200,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 16.8,
+              "max": 21.6
+            }
+          }
+        }
+      }
+    },
+    "death_admissions": {
+      "admissions": 157,
+      "patients": 157,
+      "input_origins": {
+        "total_cells": 4710,
+        "observed_cells": 1276,
+        "forward_fill_cells": 2461,
+        "initial_median_cells": 973,
+        "observed_fraction": 0.27091295116772823,
+        "forward_fill_fraction": 0.5225053078556263,
+        "initial_median_fraction": 0.20658174097664544
+      },
+      "observed_cells_per_admission": {
+        "n": 157,
+        "quantiles": {
+          "min": 2.0,
+          "p25": 5.0,
+          "median": 7.0,
+          "p75": 11.0,
+          "p95": 16.0,
+          "max": 18.0
+        }
+      },
+      "occupied_time_bins_per_admission_histogram": [
+        0,
+        6,
+        27,
+        33,
+        28,
+        25,
+        13,
+        11,
+        12,
+        2,
+        0
+      ],
+      "admissions_with_no_marker_repeated": 8,
+      "admissions_with_repeated_markers_at_least": {
+        "1": 149,
+        "2": 125,
+        "3": 19
+      },
+      "admissions_with_varying_markers_at_least": {
+        "1": 149,
+        "2": 123,
+        "3": 19
+      },
+      "admissions_with_adjacent_observations_of_any_marker": 104,
+      "markers": {
+        "lactate": {
+          "input_origins": {
+            "total_cells": 1570,
+            "observed_cells": 561,
+            "forward_fill_cells": 975,
+            "initial_median_cells": 34,
+            "observed_fraction": 0.3573248407643312,
+            "forward_fill_fraction": 0.6210191082802548,
+            "initial_median_fraction": 0.02165605095541401
+          },
+          "observed_admissions_per_bin": [
+            130,
+            60,
+            53,
+            43,
+            38,
+            42,
+            40,
+            51,
+            46,
+            58
+          ],
+          "occupied_bin_count_histogram": [
+            0,
+            24,
+            34,
+            28,
+            26,
+            15,
+            13,
+            10,
+            5,
+            2,
+            0
+          ],
+          "admissions_with_any_measurement": 157,
+          "admissions_with_repeated_bins": 133,
+          "admissions_with_at_least_three_bins": 99,
+          "admissions_with_numerically_varying_measurements": 131,
+          "admissions_with_constant_repeated_measurements": 2,
+          "adjacent_observed_bin_pairs": 175,
+          "admissions_with_adjacent_observed_bins": 80,
+          "successive_occupied_bin_pairs": 404,
+          "occupied_bin_separation_histogram": [
+            175,
+            105,
+            47,
+            26,
+            14,
+            12,
+            9,
+            9,
+            7
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 404,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 7.2,
+              "p95": 16.8,
+              "max": 21.6
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 975,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          }
+        },
+        "total_bilirubin": {
+          "input_origins": {
+            "total_cells": 1570,
+            "observed_cells": 553,
+            "forward_fill_cells": 952,
+            "initial_median_cells": 65,
+            "observed_fraction": 0.3522292993630573,
+            "forward_fill_fraction": 0.6063694267515923,
+            "initial_median_fraction": 0.041401273885350316
+          },
+          "observed_admissions_per_bin": [
+            128,
+            53,
+            40,
+            37,
+            37,
+            50,
+            42,
+            67,
+            53,
+            46
+          ],
+          "occupied_bin_count_histogram": [
+            1,
+            15,
+            38,
+            36,
+            23,
+            20,
+            12,
+            7,
+            4,
+            1,
+            0
+          ],
+          "admissions_with_any_measurement": 156,
+          "admissions_with_repeated_bins": 141,
+          "admissions_with_at_least_three_bins": 103,
+          "admissions_with_numerically_varying_measurements": 141,
+          "admissions_with_constant_repeated_measurements": 0,
+          "adjacent_observed_bin_pairs": 166,
+          "admissions_with_adjacent_observed_bins": 82,
+          "successive_occupied_bin_pairs": 397,
+          "occupied_bin_separation_histogram": [
+            166,
+            85,
+            49,
+            25,
+            25,
+            15,
+            23,
+            9,
+            0
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 397,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 7.2,
+              "p95": 16.8,
+              "max": 19.2
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 952,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 4.8,
+              "p75": 9.6,
+              "p95": 14.4,
+              "max": 21.6
+            }
+          }
+        },
+        "creatinine": {
+          "input_origins": {
+            "total_cells": 1570,
+            "observed_cells": 162,
+            "forward_fill_cells": 534,
+            "initial_median_cells": 874,
+            "observed_fraction": 0.10318471337579618,
+            "forward_fill_fraction": 0.3401273885350318,
+            "initial_median_fraction": 0.556687898089172
+          },
+          "observed_admissions_per_bin": [
+            16,
+            16,
+            6,
+            2,
+            9,
+            20,
+            19,
+            36,
+            31,
+            7
+          ],
+          "occupied_bin_count_histogram": [
+            19,
+            119,
+            14,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "admissions_with_any_measurement": 138,
+          "admissions_with_repeated_bins": 19,
+          "admissions_with_at_least_three_bins": 5,
+          "admissions_with_numerically_varying_measurements": 19,
+          "admissions_with_constant_repeated_measurements": 0,
+          "adjacent_observed_bin_pairs": 7,
+          "admissions_with_adjacent_observed_bins": 7,
+          "successive_occupied_bin_pairs": 24,
+          "occupied_bin_separation_histogram": [
+            7,
+            2,
+            3,
+            0,
+            1,
+            3,
+            6,
+            2,
+            0
+          ],
+          "occupied_bin_separation_hours": {
+            "n": 24,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 9.6,
+              "p75": 16.8,
+              "p95": 18.839999999999993,
+              "max": 19.2
+            }
+          },
+          "forward_fill_bin_age_hours": {
+            "n": 534,
+            "quantiles": {
+              "min": 2.4,
+              "p25": 2.4,
+              "median": 7.2,
+              "p75": 9.6,
+              "p95": 19.2,
+              "max": 21.6
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "observed": "finite_originally_observed_last_valid_value_in_bin_not_imputed",
+    "repeated": "at_least_two_occupied_bins_for_the_same_admission_and_marker",
+    "varying": "min_and_max_not_numpy_isclose_rtol_1e-5_atol_1e-6",
+    "variation_rtol": 1e-05,
+    "variation_atol": 1e-06,
+    "variation_meaning": "numerical_not_a_clinical_change_threshold",
+    "occupied_bin_count_histogram": "indices_0_through_10_bins",
+    "occupied_bin_separation_histogram": "indices_0_through_8_mean_1_through_9_bin_steps",
+    "separation_hours": "bin_index_distance_times_2.4_not_exact_event_time_intervals",
+    "adjacent": "both_neighboring_bins_observed_for_the_same_marker",
+    "forward_fill_bin_age_hours": "missing_bin_distance_from_last_occupied_bin_not_exact_sample_age",
+    "input_origins": "structural_counts_under_original_forward_fill_then_train_median_policy",
+    "medians": "no_imputation_or_scaler_fitted_in_this_audit",
+    "source_precision": "physical_values_recovered_from_original_float32_scaled_sequences",
+    "population_weighting": "admission_level_patients_can_appear_in_both_outcome_strata",
+    "limitations": [
+      "multiple_events_within_a_bin_are_collapsed_and_cannot_be_counted_from_this_file",
+      "exact_event_timestamps_and_sampling_cadence_are_not_available",
+      "repeated_or_varying_measurements_do_not_prove_predictive_temporal_signal",
+      "missingness_may_reflect_care_process_not_only_physiology",
+      "outcome_strata_are_descriptive_no_model_selection_or_causal_inference"
+    ]
+  },
+  "input_sha256": "476517a3b8753e5283ce1018874f17caee5fdc3fd7b5f159dbf87d2fc4c8ea75",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.5"
+  },
+  "implementation_sha256": {
+    "mortality_temporal_audit.py": "f461620e14687e562f060f0867e17007f0e17a999401a80e515ed717d397f737",
+    "mortality_development.py": "2c253a68ada271179af198f363e3827accdc08e262ddfb400f219ad8ac9ebd62",
+    "mortality_data.py": "e03c97443e01023075262501a83a2670d2a8e212b9ac768ba0d5d467a58502d0"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "method": "Gaussian copula with empirical marginals and Ledoit-Wolf shrinkage",
+  "seed": 42,
+  "generated_sequences": 2000,
+  "fit_admissions": 1454,
+  "held_development_admissions": 363,
+  "patient_disjoint": true,
+  "labels_used": false,
+  "test_accessed": false,
+  "quality": {
+    "markers": {
+      "Lactato (mmol/L)": {
+        "ks": 0.09691017693097392,
+        "observed_rate_development_holdout": 0.23553719008264462,
+        "observed_rate_synthetic": 0.24295,
+        "adjacent_spearman_development_holdout": 0.7971555888096402,
+        "adjacent_spearman_synthetic": 0.8634480008406522
+      },
+      "Bilirrubina total (\u00b5mol/L)": {
+        "ks": 0.07038055429811307,
+        "observed_rate_development_holdout": 0.27493112947658405,
+        "observed_rate_synthetic": 0.28045,
+        "adjacent_spearman_development_holdout": 0.9037813497669952,
+        "adjacent_spearman_synthetic": 0.919792660069352
+      },
+      "Creatinina (\u00b5mol/L)": {
+        "ks": 0.050176014690962334,
+        "observed_rate_development_holdout": 0.08787878787878788,
+        "observed_rate_synthetic": 0.08945,
+        "adjacent_spearman_development_holdout": 1.0,
+        "adjacent_spearman_synthetic": 0.8569805182027863
+      },
+      "Glucosa (mmol/L)": {
+        "ks": 0.07482484265526662,
+        "observed_rate_development_holdout": 0.23140495867768596,
+        "observed_rate_synthetic": 0.2406,
+        "adjacent_spearman_development_holdout": 0.6018939115021992,
+        "adjacent_spearman_synthetic": 0.7375385344697127
+      },
+      "pH": {
+        "ks": 0.02967478303880572,
+        "observed_rate_development_holdout": 0.23801652892561984,
+        "observed_rate_synthetic": 0.2471,
+        "adjacent_spearman_development_holdout": 0.48469051201628305,
+        "adjacent_spearman_synthetic": 0.8005595449182019
+      }
+    },
+    "cross_marker_spearman": {
+      "Lactato (mmol/L) / Bilirrubina total (\u00b5mol/L)": {
+        "development_holdout": -0.12972628876731548,
+        "synthetic": 0.04369228893621691
+      },
+      "Lactato (mmol/L) / Creatinina (\u00b5mol/L)": {
+        "development_holdout": 0.1456680188501155,
+        "synthetic": 0.158997058169962
+      },
+      "Lactato (mmol/L) / Glucosa (mmol/L)": {
+        "development_holdout": 0.19301229673090475,
+        "synthetic": 0.16842537383736556
+      },
+      "Lactato (mmol/L) / pH": {
+        "development_holdout": -0.17142072327033817,
+        "synthetic": -0.03389703523295527
+      },
+      "Bilirrubina total (\u00b5mol/L) / Creatinina (\u00b5mol/L)": {
+        "development_holdout": 0.2452024424173858,
+        "synthetic": 0.1942114174261861
+      },
+      "Bilirrubina total (\u00b5mol/L) / Glucosa (mmol/L)": {
+        "development_holdout": -0.05885552893347857,
+        "synthetic": -0.07295440102584488
+      },
+      "Bilirrubina total (\u00b5mol/L) / pH": {
+        "development_holdout": 0.09714911629604078,
+        "synthetic": 0.20804825276090613
+      },
+      "Creatinina (\u00b5mol/L) / Glucosa (mmol/L)": {
+        "development_holdout": -0.0893651302670056,
+        "synthetic": 0.013227383775175378
+      },
+      "Creatinina (\u00b5mol/L) / pH": {
+        "development_holdout": 0.10403828145056919,
+        "synthetic": -0.07805421064924244
+      },
+      "Glucosa (mmol/L) / pH": {
+        "development_holdout": -0.09665100257323564,
+        "synthetic": -0.09341664490769394
+      }
+    }
+  },
+  "distance_check": {
+    "features": "zero-centered observed values and masks, standardized on fitting subset",
+    "reference_fifth_percentile": 0.43407870619620664,
+    "base_case_nearest_fit_distance": 1.9611314868799903,
+    "masked_case_nearest_fit_distance": 2.1586025904990285,
+    "selected_generated_index": 0,
+    "warning": "Heuristic only; no formal privacy or non-membership guarantee."
+  },
+  "limitations": "Exploratory aggregate checks; no clinical validity or formal privacy guarantee."
+}

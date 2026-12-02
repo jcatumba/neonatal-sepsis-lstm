@@ -1,0 +1,69 @@
+{
+  "threshold": 0.03902684897184372,
+  "threshold_source": "validation_youden",
+  "threshold_comparison": "score >= threshold",
+  "score": "mean_absolute_error_over_observed_biomarkers",
+  "point_metrics": {
+    "auroc": 0.6212084148727985,
+    "average_precision": 0.1775930819401818,
+    "sensitivity": 0.8571428571428571,
+    "specificity": 0.339041095890411,
+    "precision": 0.11059907834101383,
+    "accuracy": 0.384375,
+    "confusion_matrix": [
+      [
+        99,
+        193
+      ],
+      [
+        4,
+        24
+      ]
+    ]
+  },
+  "confidence_intervals_95": {
+    "auroc": {
+      "lower": 0.5084492100796448,
+      "upper": 0.7395068997872632,
+      "valid_replicates": 1000
+    },
+    "average_precision": {
+      "lower": 0.09071665560667516,
+      "upper": 0.30659909464604057,
+      "valid_replicates": 1000
+    },
+    "sensitivity": {
+      "lower": 0.7083333333333334,
+      "upper": 0.967741935483871,
+      "valid_replicates": 1000
+    },
+    "specificity": {
+      "lower": 0.2866773567141344,
+      "upper": 0.3952861244350152,
+      "valid_replicates": 1000
+    },
+    "precision": {
+      "lower": 0.06879948473042605,
+      "upper": 0.15555555555555556,
+      "valid_replicates": 1000
+    },
+    "accuracy": {
+      "lower": 0.3353782549914768,
+      "upper": 0.43753428683385576,
+      "valid_replicates": 1000
+    }
+  },
+  "bootstrap": {
+    "unit": "patient",
+    "requested_replicates": 1000,
+    "single_class_replicates_skipped": 0,
+    "seed": 42,
+    "conditioned_on_fitted_model_and_threshold": true
+  },
+  "test_admissions": 320,
+  "test_patients": 314,
+  "test_deaths": 28,
+  "test_prevalence": 0.0875,
+  "data_source": "prepared",
+  "smoke_test": false
+}

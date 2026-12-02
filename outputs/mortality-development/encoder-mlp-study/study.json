@@ -1,0 +1,287 @@
+{
+  "test_accessed": false,
+  "results": {
+    "main_24h": {
+      "admissions": 1817,
+      "patients": 1778,
+      "deaths": 157,
+      "excluded_admissions": 0,
+      "excluded_deaths": 0,
+      "folds": [
+        {
+          "fold": 1,
+          "fit_admissions": 1452,
+          "held_admissions": 365,
+          "held_deaths": 32,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.26942725737861795,
+              "auroc": 0.7269144144144144
+            },
+            "encoder_mlp": {
+              "average_precision": 0.07629737658604166,
+              "auroc": 0.3119369369369369
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "fit_admissions": 1451,
+          "held_admissions": 366,
+          "held_deaths": 32,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.1606327436966076,
+              "auroc": 0.6024513473053892
+            },
+            "encoder_mlp": {
+              "average_precision": 0.08262976013567341,
+              "auroc": 0.40863585329341323
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "fit_admissions": 1453,
+          "held_admissions": 364,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.2345740203570937,
+              "auroc": 0.6860408795892666
+            },
+            "encoder_mlp": {
+              "average_precision": 0.0723566496199017,
+              "auroc": 0.38283444735057637
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "fit_admissions": 1456,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.27871788832390215,
+              "auroc": 0.6787878787878787
+            },
+            "encoder_mlp": {
+              "average_precision": 0.058157292553666876,
+              "auroc": 0.2850439882697947
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "fit_admissions": 1456,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.24875216228175387,
+              "auroc": 0.6623655913978495
+            },
+            "encoder_mlp": {
+              "average_precision": 0.06227898309612481,
+              "auroc": 0.31935483870967746
+            }
+          }
+        }
+      ],
+      "summary": {
+        "autoencoder": {
+          "average_precision": {
+            "fold_mean": 0.23842081440759508,
+            "fold_sd": 0.04679148477616695
+          },
+          "auroc": {
+            "fold_mean": 0.6713120222989597,
+            "fold_sd": 0.04523904525606284
+          }
+        },
+        "encoder_mlp": {
+          "average_precision": {
+            "fold_mean": 0.0703440123982817,
+            "fold_sd": 0.010049797130048903
+          },
+          "auroc": {
+            "fold_mean": 0.3415612129120797,
+            "fold_sd": 0.05188305293358172
+          }
+        }
+      },
+      "paired_contrasts": {
+        "average_precision": {
+          "mean_delta": -0.16807680200931338,
+          "folds_above_autoencoder": 0
+        },
+        "auroc": {
+          "mean_delta": -0.32975080938687995,
+          "folds_above_autoencoder": 0
+        }
+      }
+    },
+    "sensitivity_21_6h": {
+      "admissions": 1815,
+      "patients": 1777,
+      "deaths": 157,
+      "excluded_admissions": 2,
+      "excluded_deaths": 0,
+      "folds": [
+        {
+          "fold": 1,
+          "fit_admissions": 1451,
+          "held_admissions": 364,
+          "held_deaths": 32,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.2831697657338836,
+              "auroc": 0.7374811746987953
+            },
+            "encoder_mlp": {
+              "average_precision": 0.08545091196896087,
+              "auroc": 0.32228915662650603
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "fit_admissions": 1449,
+          "held_admissions": 366,
+          "held_deaths": 32,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.1394578320464649,
+              "auroc": 0.5703592814371258
+            },
+            "encoder_mlp": {
+              "average_precision": 0.07891529209946471,
+              "auroc": 0.4198166167664671
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "fit_admissions": 1452,
+          "held_admissions": 363,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.22730549466768873,
+              "auroc": 0.6791682860474154
+            },
+            "encoder_mlp": {
+              "average_precision": 0.06883928278902998,
+              "auroc": 0.3629032258064516
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "fit_admissions": 1454,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.2749941334676227,
+              "auroc": 0.6676441837732161
+            },
+            "encoder_mlp": {
+              "average_precision": 0.06342791790238897,
+              "auroc": 0.32658846529814267
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "fit_admissions": 1454,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "metrics": {
+            "autoencoder": {
+              "average_precision": 0.2577238321694107,
+              "auroc": 0.6682306940371456
+            },
+            "encoder_mlp": {
+              "average_precision": 0.06381527643124589,
+              "auroc": 0.3270772238514174
+            }
+          }
+        }
+      ],
+      "summary": {
+        "autoencoder": {
+          "average_precision": {
+            "fold_mean": 0.23653021161701412,
+            "fold_sd": 0.05833530903910821
+          },
+          "auroc": {
+            "fold_mean": 0.6645767239987397,
+            "fold_sd": 0.06005759715526796
+          }
+        },
+        "encoder_mlp": {
+          "average_precision": {
+            "fold_mean": 0.0720897362382181,
+            "fold_sd": 0.009736124220245843
+          },
+          "auroc": {
+            "fold_mean": 0.351734937669797,
+            "fold_sd": 0.04143442902123252
+          }
+        }
+      },
+      "paired_contrasts": {
+        "average_precision": {
+          "mean_delta": -0.16444047537879602,
+          "folds_above_autoencoder": 0
+        },
+        "auroc": {
+          "mean_delta": -0.31284178632894266,
+          "folds_above_autoencoder": 0
+        }
+      }
+    }
+  },
+  "protocol": {
+    "endpoint": "same-hospitalization mortality at the 24-hour landmark",
+    "markers": [
+      "lactate",
+      "total bilirubin",
+      "creatinine",
+      "glucose",
+      "pH"
+    ],
+    "folds": 5,
+    "fold_seed": 42,
+    "training_seed": "42 plus 1-based fold",
+    "preprocessing": "past-only fill and training-fold median and MinMax; masks retained",
+    "pretraining": "each fitting fold only; autoencoder observed MSE, 10 fixed epochs",
+    "encoder": "frozen final 32-dimensional hidden state; no decoder in supervised model",
+    "head": {
+      "layers": [
+        32,
+        16,
+        8,
+        1
+      ],
+      "activation": "ReLU",
+      "loss": "unweighted BCEWithLogits",
+      "epochs": 20,
+      "batch_size": 32,
+      "adam_lr": 0.001,
+      "gradient_clip": 1.0
+    },
+    "sensitivity": "mask final lab bin before all fitting; common earlier-baseline subset",
+    "metrics": "fold mean AP primary; AUROC secondary; paired differences descriptive",
+    "selection": "fixed configuration, no tuning, threshold, checkpoint selection or final fit",
+    "availability": "laboratory event time proxy, not verified result availability"
+  },
+  "development_arrays_sha256": "c16268129df565ac3433aa7bb39b1afc897a22b1b8f72d9ba9445f41ba5b5842",
+  "versions": {
+    "numpy": "2.2.6",
+    "torch": "2.8.0+cpu",
+    "scikit-learn": "1.7.1"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "seed": 42,
+  "markers": [
+    "lactate",
+    "total_bilirubin",
+    "creatinine"
+  ],
+  "features": [
+    "lactate",
+    "total_bilirubin",
+    "creatinine",
+    "lactate_observed",
+    "total_bilirubin_observed",
+    "creatinine_observed"
+  ],
+  "sequence_length": 10,
+  "bin_seconds": 8640,
+  "admissions_without_usable_markers_excluded": 92,
+  "events_with_unverified_units_excluded": 8,
+  "events_with_missing_or_invalid_values_excluded": 63,
+  "rejection_counts_may_overlap": true,
+  "birth_after_admission_in_included_cohort": 41,
+  "training_observation_medians": [
+    2.7,
+    74.0,
+    78.0
+  ],
+  "training_scaler_data_min": [
+    0.2,
+    0.0,
+    14.0
+  ],
+  "training_scaler_data_max": [
+    30.0,
+    828.0,
+    486.0
+  ],
+  "splits": {
+    "train": {
+      "admissions": 1499,
+      "patients": 1464,
+      "hospital_deaths": 129
+    },
+    "validation": {
+      "admissions": 318,
+      "patients": 314,
+      "hospital_deaths": 28
+    },
+    "test": {
+      "admissions": 320,
+      "patients": 314,
+      "hospital_deaths": 28
+    }
+  },
+  "source_manifest": [
+    {
+      "table_name": "admissions",
+      "sha256": "1451ae8ea0ff463269b348522047a4bc99efd2665c770e9c5cef0ffe2647e1ae",
+      "imported_rows": 13449
+    },
+    {
+      "table_name": "labevents",
+      "sha256": "784ecb929a358ee1a18fc9beafbdf67f30a91646b780d9983714a5e9ce0018c5",
+      "imported_rows": 10094117
+    },
+    {
+      "table_name": "patients",
+      "sha256": "85b016fcc3050e5b5b6200103ed74ad1798720c881e26c60f1769be9f336ae0d",
+      "imported_rows": 12881
+    }
+  ],
+  "software_versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.7.1"
+  }
+}

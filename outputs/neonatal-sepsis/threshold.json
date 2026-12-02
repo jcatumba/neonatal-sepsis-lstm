@@ -1,0 +1,6 @@
+{
+  "value": 0.2572897672653198,
+  "percentile": 95.0,
+  "source": "normal_validation",
+  "comparison": "error > threshold"
+}

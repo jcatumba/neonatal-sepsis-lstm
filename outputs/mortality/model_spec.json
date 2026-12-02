@@ -1,0 +1,14 @@
+{
+  "input_channels": 6,
+  "output_channels": 3,
+  "encoder_lstm_units": [
+    64,
+    32
+  ],
+  "decoder_lstm_units": [
+    32,
+    64
+  ],
+  "loss": "mean_squared_error_over_observed_biomarkers",
+  "score": "mean_absolute_error_over_observed_biomarkers"
+}

@@ -1,0 +1,111 @@
+{
+  "method": "Gaussian copula with empirical marginals; mask forced to 35, 38 or 40 cells by ranking simulated mask scores relative to fitting frequencies",
+  "seed": 42,
+  "generated_sequences": 2000,
+  "fit_admissions": 1454,
+  "held_development_admissions": 363,
+  "patient_disjoint": true,
+  "labels_used": false,
+  "test_accessed": false,
+  "selected_counts": [
+    35,
+    38,
+    40
+  ],
+  "selected_indices": [
+    0,
+    1,
+    2
+  ],
+  "quality": {
+    "markers": {
+      "Lactato (mmol/L)": {
+        "ks": 0.0615659560911358,
+        "observed_rate_development_holdout": 0.23553719008264462,
+        "observed_rate_synthetic": 0.7783,
+        "adjacent_spearman_development_holdout": 0.7971555888096402,
+        "adjacent_spearman_synthetic": 0.8951401306986656
+      },
+      "Bilirrubina total (\u00b5mol/L)": {
+        "ks": 0.07164704836293745,
+        "observed_rate_development_holdout": 0.27493112947658405,
+        "observed_rate_synthetic": 0.80575,
+        "adjacent_spearman_development_holdout": 0.9037813497669952,
+        "adjacent_spearman_synthetic": 0.9421208517423063
+      },
+      "Creatinina (\u00b5mol/L)": {
+        "ks": 0.03877785275172363,
+        "observed_rate_development_holdout": 0.08787878787878788,
+        "observed_rate_synthetic": 0.6295,
+        "adjacent_spearman_development_holdout": 1.0,
+        "adjacent_spearman_synthetic": 0.7951384471181535
+      },
+      "Glucosa (mmol/L)": {
+        "ks": 0.08820316884686785,
+        "observed_rate_development_holdout": 0.23140495867768596,
+        "observed_rate_synthetic": 0.7721,
+        "adjacent_spearman_development_holdout": 0.6018939115021992,
+        "adjacent_spearman_synthetic": 0.8027414234368768
+      },
+      "pH": {
+        "ks": 0.06116918157112167,
+        "observed_rate_development_holdout": 0.23801652892561984,
+        "observed_rate_synthetic": 0.7809,
+        "adjacent_spearman_development_holdout": 0.48469051201628305,
+        "adjacent_spearman_synthetic": 0.8377631729974778
+      }
+    },
+    "cross_marker_spearman": {
+      "Lactato (mmol/L) / Bilirrubina total (\u00b5mol/L)": {
+        "development_holdout": -0.12972628876731548,
+        "synthetic": 0.040881899993099095
+      },
+      "Lactato (mmol/L) / Creatinina (\u00b5mol/L)": {
+        "development_holdout": 0.1456680188501155,
+        "synthetic": 0.1686154462302804
+      },
+      "Lactato (mmol/L) / Glucosa (mmol/L)": {
+        "development_holdout": 0.19301229673090475,
+        "synthetic": 0.14578021293668503
+      },
+      "Lactato (mmol/L) / pH": {
+        "development_holdout": -0.17142072327033817,
+        "synthetic": -0.016834769597738324
+      },
+      "Bilirrubina total (\u00b5mol/L) / Creatinina (\u00b5mol/L)": {
+        "development_holdout": 0.2452024424173858,
+        "synthetic": 0.12579384495137655
+      },
+      "Bilirrubina total (\u00b5mol/L) / Glucosa (mmol/L)": {
+        "development_holdout": -0.05885552893347857,
+        "synthetic": -0.10263855043467468
+      },
+      "Bilirrubina total (\u00b5mol/L) / pH": {
+        "development_holdout": 0.09714911629604078,
+        "synthetic": 0.1669180926217348
+      },
+      "Creatinina (\u00b5mol/L) / Glucosa (mmol/L)": {
+        "development_holdout": -0.0893651302670056,
+        "synthetic": 0.017260731100183477
+      },
+      "Creatinina (\u00b5mol/L) / pH": {
+        "development_holdout": 0.10403828145056919,
+        "synthetic": -0.047314381298908366
+      },
+      "Glucosa (mmol/L) / pH": {
+        "development_holdout": -0.09665100257323564,
+        "synthetic": -0.10148481699313086
+      }
+    }
+  },
+  "distance_check": {
+    "reference_fifth_percentile": 0.43407870619620664,
+    "selected_nearest_development_distances": [
+      5.08797656152947,
+      6.003533169065068,
+      6.599003391244808
+    ],
+    "warning": "Heuristic only; no formal privacy or non-membership guarantee."
+  },
+  "limitations": "Forced high coverage is atypical; exploratory checks do not establish clinical realism, privacy, or model validity."
+}

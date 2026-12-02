@@ -1,0 +1,62 @@
+{
+  "test_accessed": false,
+  "models": [
+    "ae_3",
+    "ae_5",
+    "gru",
+    "logistic",
+    "grud",
+    "lstm_pretrained",
+    "lstm_scratch"
+  ],
+  "seed": 42,
+  "configuration": {
+    "device": "cpu",
+    "batch_size": 32,
+    "gradient_clip_norm": 1.0,
+    "autoencoder": {
+      "epochs": 10,
+      "learning_rate": 0.0001,
+      "loss": "observed_mse",
+      "score": "observed_mae"
+    },
+    "gru_and_grud": {
+      "epochs": 20,
+      "hidden_size": 16,
+      "learning_rate": 0.001,
+      "loss": "unweighted_bce_logits",
+      "score": "logit"
+    },
+    "supervised_lstm": {
+      "pretraining_epochs": 10,
+      "epochs": 20,
+      "learning_rate": 0.001,
+      "loss": "unweighted_bce_logits",
+      "score": "logit"
+    },
+    "logistic": {
+      "C": 1.0,
+      "score": "probability"
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "torch": "2.8.0+cpu",
+    "scikit-learn": "1.7.1",
+    "joblib": "1.5.1"
+  },
+  "development_arrays_sha256": "c16268129df565ac3433aa7bb39b1afc897a22b1b8f72d9ba9445f41ba5b5842",
+  "threshold_file_sha256": "b5f6db148b244bcb2bfd7977c6c0c8ca82c6dbd2f84d6a6fe4de73a3cf9e8ec2",
+  "model_file_sha256": "0a9eb2a4e5ced6c6f892918c296bbea3af5a4fbf11a0816b312fb61ea61b2d9e",
+  "thresholds": {
+    "ae_3": 0.07216110825538635,
+    "ae_5": 0.06719006597995758,
+    "gru": -2.4348690509796143,
+    "logistic": 0.116580286286981,
+    "grud": -2.3252625465393066,
+    "lstm_pretrained": -2.3769190311431885,
+    "lstm_scratch": -2.370164394378662
+  },
+  "warning": "Private research models; untrusted joblib files must never be loaded."
+}

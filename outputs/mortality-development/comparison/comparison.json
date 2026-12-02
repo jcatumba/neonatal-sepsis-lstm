@@ -1,0 +1,227 @@
+{
+  "evaluation": "development_only_patient_stratified_cross_validation",
+  "test_accessed": false,
+  "primary_metric": "average_precision",
+  "admissions": 1817,
+  "patients": 1778,
+  "deaths": 157,
+  "prevalence": 0.0864061640066043,
+  "n_splits": 5,
+  "config": {
+    "seed": 42,
+    "epochs": 10,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "bootstrap_samples": 1000,
+    "fast_dev_run": false,
+    "device_preference": "cpu"
+  },
+  "folds": {
+    "logistic_regression": [
+      {
+        "fold": 1,
+        "fitting_admissions": 1452,
+        "validation_admissions": 365,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08767123287671233,
+        "auroc": 0.7559121621621622,
+        "average_precision": 0.3313999220373884
+      },
+      {
+        "fold": 2,
+        "fitting_admissions": 1451,
+        "validation_admissions": 366,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08743169398907104,
+        "auroc": 0.6388473053892215,
+        "average_precision": 0.22344663624199776
+      },
+      {
+        "fold": 3,
+        "fitting_admissions": 1453,
+        "validation_admissions": 364,
+        "validation_patients": 356,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08516483516483517,
+        "auroc": 0.6983435047951178,
+        "average_precision": 0.2857605963292714
+      },
+      {
+        "fold": 4,
+        "fitting_admissions": 1456,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.7532746823069404,
+        "average_precision": 0.3291603352781256
+      },
+      {
+        "fold": 5,
+        "fitting_admissions": 1456,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.603225806451613,
+        "average_precision": 0.21516222379184635
+      }
+    ],
+    "autoencoder_all": [
+      {
+        "fold": 1,
+        "fitting_admissions": 1452,
+        "validation_admissions": 365,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08767123287671233,
+        "auroc": 0.6568130630630631,
+        "average_precision": 0.2633875039832193
+      },
+      {
+        "fold": 2,
+        "fitting_admissions": 1451,
+        "validation_admissions": 366,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08743169398907104,
+        "auroc": 0.5246070359281437,
+        "average_precision": 0.11108279553279934
+      },
+      {
+        "fold": 3,
+        "fitting_admissions": 1453,
+        "validation_admissions": 364,
+        "validation_patients": 356,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08516483516483517,
+        "auroc": 0.6431269979657076,
+        "average_precision": 0.225715493064969
+      },
+      {
+        "fold": 4,
+        "fitting_admissions": 1456,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.6537634408602151,
+        "average_precision": 0.24287822857319633
+      },
+      {
+        "fold": 5,
+        "fitting_admissions": 1456,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.6300097751710654,
+        "average_precision": 0.23248792779694175
+      }
+    ],
+    "autoencoder_survivors": [
+      {
+        "fold": 1,
+        "fitting_admissions": 1327,
+        "validation_admissions": 365,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08767123287671233,
+        "auroc": 0.6680743243243242,
+        "average_precision": 0.26659400772099173
+      },
+      {
+        "fold": 2,
+        "fitting_admissions": 1326,
+        "validation_admissions": 366,
+        "validation_patients": 356,
+        "validation_deaths": 32,
+        "validation_prevalence": 0.08743169398907104,
+        "auroc": 0.5209580838323352,
+        "average_precision": 0.1138410222535942
+      },
+      {
+        "fold": 3,
+        "fitting_admissions": 1327,
+        "validation_admissions": 364,
+        "validation_patients": 356,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08516483516483517,
+        "auroc": 0.6451612903225806,
+        "average_precision": 0.25080192860558576
+      },
+      {
+        "fold": 4,
+        "fitting_admissions": 1330,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.6448680351906159,
+        "average_precision": 0.23832896423544983
+      },
+      {
+        "fold": 5,
+        "fitting_admissions": 1330,
+        "validation_admissions": 361,
+        "validation_patients": 355,
+        "validation_deaths": 31,
+        "validation_prevalence": 0.08587257617728532,
+        "auroc": 0.6237536656891496,
+        "average_precision": 0.23944931966878313
+      }
+    ]
+  },
+  "summary": {
+    "logistic_regression": {
+      "auroc": {
+        "fold_mean": 0.689920692221011,
+        "fold_standard_deviation": 0.06812495871099486
+      },
+      "average_precision": {
+        "fold_mean": 0.2769859427357259,
+        "fold_standard_deviation": 0.055786809574885306
+      }
+    },
+    "autoencoder_all": {
+      "auroc": {
+        "fold_mean": 0.621664062597639,
+        "fold_standard_deviation": 0.05526345369558796
+      },
+      "average_precision": {
+        "fold_mean": 0.21511038979022512,
+        "fold_standard_deviation": 0.05987052704609955
+      }
+    },
+    "autoencoder_survivors": {
+      "auroc": {
+        "fold_mean": 0.6205630798718011,
+        "fold_standard_deviation": 0.057845605351093246
+      },
+      "average_precision": {
+        "fold_mean": 0.22180304849688093,
+        "fold_standard_deviation": 0.061415513031321554
+      }
+    }
+  },
+  "protocol": {
+    "input": "original_train_plus_validation_only",
+    "preprocessing": "refit_imputation_and_scaling_within_each_fitting_population",
+    "autoencoder_checkpoint": "final_fixed_epoch_no_outer_validation_selection",
+    "autoencoder_score": "observed_only_MAE_high_is_higher_risk",
+    "logistic": "15_binned_summary_features_median_indicators_standard_scaler_L2_C1",
+    "feature_empty_in_fit": "impute_zero_and_include_missingness_indicator",
+    "source_precision": "observed_bins_recovered_from_float32_sequences_by_inverse_scaling",
+    "thresholds": "not_selected",
+    "uncertainty": "fold_standard_deviation_is_descriptive_not_a_confidence_interval",
+    "interpretation": "exploratory_development_comparison_not_independent_confirmation"
+  },
+  "input_sha256": "476517a3b8753e5283ce1018874f17caee5fdc3fd7b5f159dbf87d2fc4c8ea75",
+  "versions": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.1",
+    "torch": "2.8.0+cpu"
+  }
+}

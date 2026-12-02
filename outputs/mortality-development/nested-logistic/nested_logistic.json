@@ -1,0 +1,548 @@
+{
+  "evaluation": "development_only_nested_patient_stratified_cross_validation",
+  "test_accessed": false,
+  "admissions": 1817,
+  "patients": 1778,
+  "deaths": 157,
+  "prevalence": 0.0864061640066043,
+  "outer_splits": 5,
+  "inner_splits": 3,
+  "seed": 42,
+  "c_candidates": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "outer_oof_coverage": {
+    "min": 1,
+    "max": 1
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fitting_admissions": 1452,
+      "fitting_patients": 1422,
+      "validation_admissions": 365,
+      "validation_patients": 356,
+      "validation_deaths": 32,
+      "fitting_prevalence": 0.08608815426997245,
+      "selected_c": 0.01,
+      "inner_search": [
+        {
+          "c": 0.01,
+          "inner_fold_average_precision": [
+            0.3107948258962141,
+            0.26494364382130553,
+            0.2912300978187799
+          ],
+          "mean_inner_average_precision": 0.2889895225120998
+        },
+        {
+          "c": 0.1,
+          "inner_fold_average_precision": [
+            0.31692084673874316,
+            0.24463163416533018,
+            0.2957486281805578
+          ],
+          "mean_inner_average_precision": 0.2857670363615437
+        },
+        {
+          "c": 1.0,
+          "inner_fold_average_precision": [
+            0.3139522500431423,
+            0.23367060532599312,
+            0.29384997127986545
+          ],
+          "mean_inner_average_precision": 0.28049094221633364
+        },
+        {
+          "c": 10.0,
+          "inner_fold_average_precision": [
+            0.30611892638066707,
+            0.22681395094575332,
+            0.2678595636936034
+          ],
+          "mean_inner_average_precision": 0.26693081367334126
+        }
+      ],
+      "metrics": {
+        "tuned": {
+          "average_precision": 0.3185818637497137,
+          "auroc": 0.7580705705705705,
+          "brier_score": 0.07235534876840645
+        },
+        "fixed_c1": {
+          "average_precision": 0.3313999220373884,
+          "auroc": 0.7559121621621622,
+          "brier_score": 0.07034837944785241
+        },
+        "prevalence": {
+          "average_precision": 0.08767123287671233,
+          "auroc": 0.5,
+          "brier_score": 0.07998749394046474
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "fitting_admissions": 1451,
+      "fitting_patients": 1422,
+      "validation_admissions": 366,
+      "validation_patients": 356,
+      "validation_deaths": 32,
+      "fitting_prevalence": 0.08614748449345279,
+      "selected_c": 0.01,
+      "inner_search": [
+        {
+          "c": 0.01,
+          "inner_fold_average_precision": [
+            0.2154822182482885,
+            0.38693224976607404,
+            0.33123942036436915
+          ],
+          "mean_inner_average_precision": 0.3112179627929106
+        },
+        {
+          "c": 0.1,
+          "inner_fold_average_precision": [
+            0.20341808986256363,
+            0.3894207788488808,
+            0.3046584719671038
+          ],
+          "mean_inner_average_precision": 0.29916578022618273
+        },
+        {
+          "c": 1.0,
+          "inner_fold_average_precision": [
+            0.20761644501752546,
+            0.37080572524366195,
+            0.26320570129836596
+          ],
+          "mean_inner_average_precision": 0.28054262385318446
+        },
+        {
+          "c": 10.0,
+          "inner_fold_average_precision": [
+            0.20797114569119082,
+            0.3364879441505431,
+            0.24820801161893333
+          ],
+          "mean_inner_average_precision": 0.2642223671535558
+        }
+      ],
+      "metrics": {
+        "tuned": {
+          "average_precision": 0.20822907376787297,
+          "auroc": 0.6482035928143713,
+          "brier_score": 0.07620249595988196
+        },
+        "fixed_c1": {
+          "average_precision": 0.22344663624199776,
+          "auroc": 0.6388473053892215,
+          "brier_score": 0.07738737568121078
+        },
+        "prevalence": {
+          "average_precision": 0.08743169398907104,
+          "auroc": 0.5,
+          "brier_score": 0.07978904206930112
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "fitting_admissions": 1453,
+      "fitting_patients": 1422,
+      "validation_admissions": 364,
+      "validation_patients": 356,
+      "validation_deaths": 31,
+      "fitting_prevalence": 0.08671713695801789,
+      "selected_c": 0.01,
+      "inner_search": [
+        {
+          "c": 0.01,
+          "inner_fold_average_precision": [
+            0.220366124407534,
+            0.4529592372020481,
+            0.24706892490410273
+          ],
+          "mean_inner_average_precision": 0.3067980955045616
+        },
+        {
+          "c": 0.1,
+          "inner_fold_average_precision": [
+            0.22570710865316077,
+            0.4390752993575581,
+            0.23546785702486445
+          ],
+          "mean_inner_average_precision": 0.30008342167852775
+        },
+        {
+          "c": 1.0,
+          "inner_fold_average_precision": [
+            0.23152255115254392,
+            0.4156686298888182,
+            0.21659949750767538
+          ],
+          "mean_inner_average_precision": 0.2879302261830125
+        },
+        {
+          "c": 10.0,
+          "inner_fold_average_precision": [
+            0.23215304144244414,
+            0.3987435288641015,
+            0.2056701886049941
+          ],
+          "mean_inner_average_precision": 0.2788555863038466
+        }
+      ],
+      "metrics": {
+        "tuned": {
+          "average_precision": 0.29295896541729294,
+          "auroc": 0.6561077206238496,
+          "brier_score": 0.07150238994517805
+        },
+        "fixed_c1": {
+          "average_precision": 0.2857605963292714,
+          "auroc": 0.6983435047951178,
+          "brier_score": 0.07305909244234401
+        },
+        "prevalence": {
+          "average_precision": 0.08516483516483517,
+          "auroc": 0.5,
+          "brier_score": 0.07791419565703875
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "fitting_admissions": 1456,
+      "fitting_patients": 1423,
+      "validation_admissions": 361,
+      "validation_patients": 355,
+      "validation_deaths": 31,
+      "fitting_prevalence": 0.08653846153846154,
+      "selected_c": 1.0,
+      "inner_search": [
+        {
+          "c": 0.01,
+          "inner_fold_average_precision": [
+            0.3831190712462237,
+            0.24152325560392124,
+            0.2307804956594347
+          ],
+          "mean_inner_average_precision": 0.2851409408365265
+        },
+        {
+          "c": 0.1,
+          "inner_fold_average_precision": [
+            0.4007684698616917,
+            0.23559539057244205,
+            0.24503813621927648
+          ],
+          "mean_inner_average_precision": 0.29380066555113676
+        },
+        {
+          "c": 1.0,
+          "inner_fold_average_precision": [
+            0.4017641593634809,
+            0.2349673403980644,
+            0.25759008986995524
+          ],
+          "mean_inner_average_precision": 0.2981071965438335
+        },
+        {
+          "c": 10.0,
+          "inner_fold_average_precision": [
+            0.39024067178867766,
+            0.23476348509517447,
+            0.26207549399813207
+          ],
+          "mean_inner_average_precision": 0.2956932169606614
+        }
+      ],
+      "metrics": {
+        "tuned": {
+          "average_precision": 0.3291603352781256,
+          "auroc": 0.7532746823069404,
+          "brier_score": 0.06868175415944103
+        },
+        "fixed_c1": {
+          "average_precision": 0.3291603352781256,
+          "auroc": 0.7532746823069404,
+          "brier_score": 0.06868175415944103
+        },
+        "prevalence": {
+          "average_precision": 0.08587257617728532,
+          "auroc": 0.5,
+          "brier_score": 0.07849892024127587
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "fitting_admissions": 1456,
+      "fitting_patients": 1423,
+      "validation_admissions": 361,
+      "validation_patients": 355,
+      "validation_deaths": 31,
+      "fitting_prevalence": 0.08653846153846154,
+      "selected_c": 1.0,
+      "inner_search": [
+        {
+          "c": 0.01,
+          "inner_fold_average_precision": [
+            0.3695006265385866,
+            0.23183782626183233,
+            0.21898800902104998
+          ],
+          "mean_inner_average_precision": 0.27344215394048965
+        },
+        {
+          "c": 0.1,
+          "inner_fold_average_precision": [
+            0.3558287640632518,
+            0.24918517382874186,
+            0.22853756611936626
+          ],
+          "mean_inner_average_precision": 0.27785050133711997
+        },
+        {
+          "c": 1.0,
+          "inner_fold_average_precision": [
+            0.3618463940014857,
+            0.2414913492914071,
+            0.23668977544839476
+          ],
+          "mean_inner_average_precision": 0.28000917291376254
+        },
+        {
+          "c": 10.0,
+          "inner_fold_average_precision": [
+            0.36227670542953566,
+            0.23849704108572234,
+            0.2368653666434806
+          ],
+          "mean_inner_average_precision": 0.27921303771957956
+        }
+      ],
+      "metrics": {
+        "tuned": {
+          "average_precision": 0.21516222379184635,
+          "auroc": 0.603225806451613,
+          "brier_score": 0.07618374320874759
+        },
+        "fixed_c1": {
+          "average_precision": 0.21516222379184635,
+          "auroc": 0.603225806451613,
+          "brier_score": 0.07618374320874759
+        },
+        "prevalence": {
+          "average_precision": 0.08587257617728532,
+          "auroc": 0.5,
+          "brier_score": 0.07849892024127587
+        }
+      }
+    }
+  ],
+  "summary": {
+    "tuned": {
+      "fold_metrics": {
+        "average_precision": {
+          "fold_mean": 0.27281849240097034,
+          "fold_standard_deviation": 0.057381108342831826
+        },
+        "auroc": {
+          "fold_mean": 0.683776474553469,
+          "fold_standard_deviation": 0.06868226404036196
+        },
+        "brier_score": {
+          "fold_mean": 0.07298514640833101,
+          "fold_standard_deviation": 0.003228651276949211
+        }
+      },
+      "pooled_oof_metrics": {
+        "average_precision": 0.25424110620972296,
+        "auroc": 0.679046120788888,
+        "brier_score": 0.07299016527889161
+      },
+      "calibration_bins": [
+        {
+          "bin": 1,
+          "admissions": 364,
+          "deaths": 18,
+          "mean_predicted_probability": 0.033354335880480014,
+          "observed_mortality_fraction": 0.04945054945054945
+        },
+        {
+          "bin": 2,
+          "admissions": 363,
+          "deaths": 15,
+          "mean_predicted_probability": 0.049948741095047614,
+          "observed_mortality_fraction": 0.04132231404958678
+        },
+        {
+          "bin": 3,
+          "admissions": 363,
+          "deaths": 23,
+          "mean_predicted_probability": 0.06594308165416808,
+          "observed_mortality_fraction": 0.06336088154269973
+        },
+        {
+          "bin": 4,
+          "admissions": 363,
+          "deaths": 34,
+          "mean_predicted_probability": 0.08629771468802894,
+          "observed_mortality_fraction": 0.09366391184573003
+        },
+        {
+          "bin": 5,
+          "admissions": 364,
+          "deaths": 67,
+          "mean_predicted_probability": 0.1980200909729498,
+          "observed_mortality_fraction": 0.18406593406593408
+        }
+      ],
+      "mean_predicted_probability": 0.08674468545094564
+    },
+    "fixed_c1": {
+      "fold_metrics": {
+        "average_precision": {
+          "fold_mean": 0.2769859427357259,
+          "fold_standard_deviation": 0.055786809574885306
+        },
+        "auroc": {
+          "fold_mean": 0.689920692221011,
+          "fold_standard_deviation": 0.06812495871099486
+        },
+        "brier_score": {
+          "fold_mean": 0.07313206898791916,
+          "fold_standard_deviation": 0.0037074218032311446
+        }
+      },
+      "pooled_oof_metrics": {
+        "average_precision": 0.25644636151080935,
+        "auroc": 0.6853196224387998,
+        "brier_score": 0.07313753010276203
+      },
+      "calibration_bins": [
+        {
+          "bin": 1,
+          "admissions": 364,
+          "deaths": 15,
+          "mean_predicted_probability": 0.027002189793245788,
+          "observed_mortality_fraction": 0.04120879120879121
+        },
+        {
+          "bin": 2,
+          "admissions": 363,
+          "deaths": 21,
+          "mean_predicted_probability": 0.04320877182787451,
+          "observed_mortality_fraction": 0.05785123966942149
+        },
+        {
+          "bin": 3,
+          "admissions": 363,
+          "deaths": 20,
+          "mean_predicted_probability": 0.0595465959986858,
+          "observed_mortality_fraction": 0.05509641873278237
+        },
+        {
+          "bin": 4,
+          "admissions": 363,
+          "deaths": 31,
+          "mean_predicted_probability": 0.08339946899473329,
+          "observed_mortality_fraction": 0.08539944903581267
+        },
+        {
+          "bin": 5,
+          "admissions": 364,
+          "deaths": 70,
+          "mean_predicted_probability": 0.22155768476422658,
+          "observed_mortality_fraction": 0.19230769230769232
+        }
+      ],
+      "mean_predicted_probability": 0.08698403968357156
+    },
+    "prevalence": {
+      "fold_metrics": {
+        "average_precision": {
+          "fold_mean": 0.08640258287703784,
+          "fold_standard_deviation": 0.0010911434490034249
+        },
+        "auroc": {
+          "fold_mean": 0.5,
+          "fold_standard_deviation": 0.0
+        },
+        "brier_score": {
+          "fold_mean": 0.07893771442987127,
+          "fold_standard_deviation": 0.0009026997187257026
+        }
+      },
+      "pooled_oof_metrics": {
+        "average_precision": 0.08579184930034214,
+        "auroc": 0.4966637249635485,
+        "brier_score": 0.078940678216289
+      },
+      "calibration_bins": [
+        {
+          "bin": 1,
+          "admissions": 365,
+          "deaths": 32,
+          "mean_predicted_probability": 0.08608815426997243,
+          "observed_mortality_fraction": 0.08767123287671233
+        },
+        {
+          "bin": 2,
+          "admissions": 366,
+          "deaths": 32,
+          "mean_predicted_probability": 0.08614748449345278,
+          "observed_mortality_fraction": 0.08743169398907104
+        },
+        {
+          "bin": 3,
+          "admissions": 722,
+          "deaths": 62,
+          "mean_predicted_probability": 0.08653846153846155,
+          "observed_mortality_fraction": 0.08587257617728532
+        },
+        {
+          "bin": 5,
+          "admissions": 364,
+          "deaths": 31,
+          "mean_predicted_probability": 0.08671713695801787,
+          "observed_mortality_fraction": 0.08516483516483517
+        }
+      ],
+      "mean_predicted_probability": 0.08640504277194906
+    }
+  },
+  "protocol": {
+    "primary_metric": "mean_inner_fold_average_precision",
+    "tie_break": "smallest_C_strongest_regularization",
+    "features": "same_15_observed_biomarker_summaries_no_new_predictors",
+    "preprocessing": "imputation_indicators_and_scaling_refitted_in_every_inner_and_outer_fit",
+    "outer_seed": 42,
+    "inner_seed": "seed_plus_outer_fold_number_starting_at_1",
+    "calibration": "assessment_only_no_recalibration",
+    "calibration_bins": "five_quantile_bins_on_pooled_outer_oof_probabilities_skip_empty",
+    "prevalence_baseline": "constant_per_outer_fold_fitted_on_outer_training_labels_only",
+    "pooled_metrics": "descriptive_mixture_of_outer_fold_models_not_a_single_final_model",
+    "uncertainty": "fold_standard_deviation_not_a_confidence_interval",
+    "interpretation": "exploratory_development_after_model_family_selection_on_this_pool",
+    "thresholds": "not_selected",
+    "final_model": "not_fitted_or_exported"
+  },
+  "input_sha256": "476517a3b8753e5283ce1018874f17caee5fdc3fd7b5f159dbf87d2fc4c8ea75",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.1",
+    "matplotlib": "3.10.5"
+  },
+  "implementation_sha256": {
+    "mortality_logistic.py": "f1737ee7017db862e402f24c3249d57f5787071ccb683f79c095df407bb5ca5b",
+    "mortality_comparison.py": "d97dadb46b8564cdb9fab7eaa12084b61df29da13cab2ebfab4957dd251999e1",
+    "mortality_development.py": "2c253a68ada271179af198f363e3827accdc08e262ddfb400f219ad8ac9ebd62"
+  }
+}

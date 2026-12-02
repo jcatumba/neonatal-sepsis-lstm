@@ -1,0 +1,38 @@
+{
+  "test_accessed": false,
+  "admissions": 1817,
+  "patients": 1778,
+  "deaths": 157,
+  "thresholds": {
+    "ae_3": 0.07216110825538635,
+    "ae_5": 0.06719006597995758,
+    "gru": -2.4348690509796143,
+    "logistic": 0.116580286286981,
+    "grud": -2.3252625465393066,
+    "lstm_pretrained": -2.3769190311431885,
+    "lstm_scratch": -2.370164394378662
+  },
+  "protocol": {
+    "models": [
+      "ae_3",
+      "ae_5",
+      "gru",
+      "logistic",
+      "grud",
+      "lstm_pretrained",
+      "lstm_scratch"
+    ],
+    "window": "first 24 hours after hospital admission",
+    "selection": "Youden using five patient-grouped development OOF scores, >= threshold",
+    "ties": "highest finite threshold",
+    "warning": "OOF cutoff is transferred to a full-development model; model/score scale can differ across fits, especially autoencoder reconstruction errors.",
+    "evaluation": "historical previously inspected test; not independent confirmation",
+    "test_rule": "do not select models or alter thresholds using test outcomes"
+  },
+  "development_arrays_sha256": "c16268129df565ac3433aa7bb39b1afc897a22b1b8f72d9ba9445f41ba5b5842",
+  "versions": {
+    "numpy": "2.2.6",
+    "torch": "2.8.0+cpu",
+    "scikit-learn": "1.7.1"
+  }
+}

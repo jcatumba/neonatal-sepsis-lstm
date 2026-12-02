@@ -1,0 +1,110 @@
+main_24h: outer fold 1
+Epoch 1: train=0.118210
+Epoch 2: train=0.096524
+Epoch 3: train=0.060581
+Epoch 4: train=0.037595
+Epoch 5: train=0.024341
+Epoch 6: train=0.014998
+Epoch 7: train=0.010080
+Epoch 8: train=0.008064
+Epoch 9: train=0.007320
+Epoch 10: train=0.007023
+main_24h: outer fold 2
+Epoch 1: train=0.104112
+Epoch 2: train=0.081121
+Epoch 3: train=0.052131
+Epoch 4: train=0.037407
+Epoch 5: train=0.023965
+Epoch 6: train=0.015077
+Epoch 7: train=0.011040
+Epoch 8: train=0.009310
+Epoch 9: train=0.008546
+Epoch 10: train=0.008168
+main_24h: outer fold 3
+Epoch 1: train=0.085362
+Epoch 2: train=0.069169
+Epoch 3: train=0.045731
+Epoch 4: train=0.031471
+Epoch 5: train=0.020824
+Epoch 6: train=0.013669
+Epoch 7: train=0.009716
+Epoch 8: train=0.008114
+Epoch 9: train=0.007527
+Epoch 10: train=0.007298
+main_24h: outer fold 4
+Epoch 1: train=0.103770
+Epoch 2: train=0.084855
+Epoch 3: train=0.053136
+Epoch 4: train=0.033904
+Epoch 5: train=0.023817
+Epoch 6: train=0.016307
+Epoch 7: train=0.011633
+Epoch 8: train=0.009167
+Epoch 9: train=0.008052
+Epoch 10: train=0.007542
+main_24h: outer fold 5
+Epoch 1: train=0.140418
+Epoch 2: train=0.111608
+Epoch 3: train=0.070579
+Epoch 4: train=0.047113
+Epoch 5: train=0.030433
+Epoch 6: train=0.019305
+Epoch 7: train=0.012992
+Epoch 8: train=0.009893
+Epoch 9: train=0.008473
+Epoch 10: train=0.007764
+sensitivity_21_6h: outer fold 1
+Epoch 1: train=0.111395
+Epoch 2: train=0.091609
+Epoch 3: train=0.059189
+Epoch 4: train=0.036103
+Epoch 5: train=0.023011
+Epoch 6: train=0.014287
+Epoch 7: train=0.009805
+Epoch 8: train=0.008050
+Epoch 9: train=0.007422
+Epoch 10: train=0.007195
+sensitivity_21_6h: outer fold 2
+Epoch 1: train=0.104188
+Epoch 2: train=0.082636
+Epoch 3: train=0.054697
+Epoch 4: train=0.037945
+Epoch 5: train=0.023609
+Epoch 6: train=0.014783
+Epoch 7: train=0.010795
+Epoch 8: train=0.009141
+Epoch 9: train=0.008405
+Epoch 10: train=0.008057
+sensitivity_21_6h: outer fold 3
+Epoch 1: train=0.085409
+Epoch 2: train=0.070291
+Epoch 3: train=0.047652
+Epoch 4: train=0.031849
+Epoch 5: train=0.020574
+Epoch 6: train=0.013162
+Epoch 7: train=0.009328
+Epoch 8: train=0.007871
+Epoch 9: train=0.007385
+Epoch 10: train=0.007196
+sensitivity_21_6h: outer fold 4
+Epoch 1: train=0.103376
+Epoch 2: train=0.085615
+Epoch 3: train=0.055846
+Epoch 4: train=0.034153
+Epoch 5: train=0.023128
+Epoch 6: train=0.015270
+Epoch 7: train=0.010855
+Epoch 8: train=0.008717
+Epoch 9: train=0.007790
+Epoch 10: train=0.007395
+sensitivity_21_6h: outer fold 5
+Epoch 1: train=0.140406
+Epoch 2: train=0.113299
+Epoch 3: train=0.073516
+Epoch 4: train=0.046860
+Epoch 5: train=0.029107
+Epoch 6: train=0.018092
+Epoch 7: train=0.012012
+Epoch 8: train=0.009234
+Epoch 9: train=0.008025
+Epoch 10: train=0.007486

@@ -1,0 +1,1016 @@
+{
+  "test_accessed": false,
+  "results": {
+    "main_24h": {
+      "admissions": 1817,
+      "patients": 1778,
+      "deaths": 157,
+      "excluded_admissions": 0,
+      "excluded_deaths": 0,
+      "folds": [
+        {
+          "fold": 1,
+          "fit_admissions": 1452,
+          "held_admissions": 365,
+          "held_deaths": 32,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.3585872627263629,
+                  "auroc": 0.7225837943377806
+                },
+                {
+                  "average_precision": 0.30108761253140653,
+                  "auroc": 0.6844566268945501
+                },
+                {
+                  "average_precision": 0.35707507701983765,
+                  "auroc": 0.7835571389421759
+                }
+              ],
+              "mean_ap": 0.33891665075920235
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.3493603205979679,
+                  "auroc": 0.7158585529883935
+                },
+                {
+                  "average_precision": 0.30771414669292474,
+                  "auroc": 0.6915511125443405
+                },
+                {
+                  "average_precision": 0.33058848507187144,
+                  "auroc": 0.7786242806248287
+                }
+              ],
+              "mean_ap": 0.3292209841209213
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.3642577464473883,
+                  "auroc": 0.7327801279965288
+                },
+                {
+                  "average_precision": 0.31536172284305347,
+                  "auroc": 0.708158658497259
+                },
+                {
+                  "average_precision": 0.3212367324839516,
+                  "auroc": 0.7689229926007125
+                }
+              ],
+              "mean_ap": 0.3336187339247978
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.31648980589823694,
+              "auroc": 0.753003003003003
+            },
+            "lstm_scratch": {
+              "average_precision": 0.21012123482236134,
+              "auroc": 0.7000281531531531
+            },
+            "gru_reference": {
+              "average_precision": 0.3120098828405115,
+              "auroc": 0.7463400900900901
+            },
+            "gru_selected": {
+              "average_precision": 0.3120098828405115,
+              "auroc": 0.7463400900900901
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "fit_admissions": 1451,
+          "held_admissions": 366,
+          "held_deaths": 32,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.30368508956216644,
+                  "auroc": 0.7095779220779221
+                },
+                {
+                  "average_precision": 0.37137241766985973,
+                  "auroc": 0.7664399092970522
+                },
+                {
+                  "average_precision": 0.361866688073987,
+                  "auroc": 0.7526445601534667
+                }
+              ],
+              "mean_ap": 0.3456413984353377
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.29366106799698805,
+                  "auroc": 0.6937229437229436
+                },
+                {
+                  "average_precision": 0.3744705059816181,
+                  "auroc": 0.7630385487528345
+                },
+                {
+                  "average_precision": 0.30584894310753397,
+                  "auroc": 0.739435461770348
+                }
+              ],
+              "mean_ap": 0.3246601723620467
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.2756405667889934,
+                  "auroc": 0.6801406926406927
+                },
+                {
+                  "average_precision": 0.3667835272877152,
+                  "auroc": 0.7585034013605442
+                },
+                {
+                  "average_precision": 0.3701723658416632,
+                  "auroc": 0.7354891751164703
+                }
+              ],
+              "mean_ap": 0.3375321533061239
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.2784305479974688,
+              "auroc": 0.6442739520958084
+            },
+            "lstm_scratch": {
+              "average_precision": 0.2871840987419538,
+              "auroc": 0.6607410179640719
+            },
+            "gru_reference": {
+              "average_precision": 0.28462624108600487,
+              "auroc": 0.7208083832335329
+            },
+            "gru_selected": {
+              "average_precision": 0.28462624108600487,
+              "auroc": 0.7208083832335329
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "fit_admissions": 1453,
+          "held_admissions": 364,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.21365582919234777,
+                  "auroc": 0.6808982683982684
+                },
+                {
+                  "average_precision": 0.5405722263747353,
+                  "auroc": 0.8295995670995671
+                },
+                {
+                  "average_precision": 0.3190986420985199,
+                  "auroc": 0.7361776925535315
+                }
+              ],
+              "mean_ap": 0.35777556588853426
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.20808021907639185,
+                  "auroc": 0.6830627705627705
+                },
+                {
+                  "average_precision": 0.47916589117611896,
+                  "auroc": 0.8164502164502164
+                },
+                {
+                  "average_precision": 0.33926519533640564,
+                  "auroc": 0.7224885479919037
+                }
+              ],
+              "mean_ap": 0.3421704351963055
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.20155694307849417,
+                  "auroc": 0.6764069264069265
+                },
+                {
+                  "average_precision": 0.5046591550045992,
+                  "auroc": 0.8193722943722943
+                },
+                {
+                  "average_precision": 0.29170451655520124,
+                  "auroc": 0.7251518056887185
+                }
+              ],
+              "mean_ap": 0.3326402048794315
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.21203682122654016,
+              "auroc": 0.6569795602053666
+            },
+            "lstm_scratch": {
+              "average_precision": 0.18002830330059932,
+              "auroc": 0.6459362588394846
+            },
+            "gru_reference": {
+              "average_precision": 0.3459058241967417,
+              "auroc": 0.6870095902353968
+            },
+            "gru_selected": {
+              "average_precision": 0.3459058241967417,
+              "auroc": 0.6870095902353968
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "fit_admissions": 1456,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.3602270140870815,
+                  "auroc": 0.7565199028613663
+                },
+                {
+                  "average_precision": 0.3292344689099967,
+                  "auroc": 0.7665148063781322
+                },
+                {
+                  "average_precision": 0.2960040776896117,
+                  "auroc": 0.6820346320346321
+                }
+              ],
+              "mean_ap": 0.32848852022889663
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.35400548960652145,
+                  "auroc": 0.7406292894097772
+                },
+                {
+                  "average_precision": 0.28898121267848814,
+                  "auroc": 0.7132552337563728
+                },
+                {
+                  "average_precision": 0.27313919943583254,
+                  "auroc": 0.6581709956709957
+                }
+              ],
+              "mean_ap": 0.305375300573614
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.3687648487129162,
+                  "auroc": 0.7415267659170098
+                },
+                {
+                  "average_precision": 0.3069175381937298,
+                  "auroc": 0.7354376830458834
+                },
+                {
+                  "average_precision": 0.2852721837617611,
+                  "auroc": 0.6669372294372294
+                }
+              ],
+              "mean_ap": 0.32031819022280233
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.3418580681818078,
+              "auroc": 0.7450635386119258
+            },
+            "lstm_scratch": {
+              "average_precision": 0.3542283367164388,
+              "auroc": 0.7626099706744868
+            },
+            "gru_reference": {
+              "average_precision": 0.4171974615191597,
+              "auroc": 0.7952101661779082
+            },
+            "gru_selected": {
+              "average_precision": 0.4171974615191597,
+              "auroc": 0.7952101661779082
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "fit_admissions": 1456,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.4050877436560654,
+                  "auroc": 0.7506939995729234
+                },
+                {
+                  "average_precision": 0.28416262820896443,
+                  "auroc": 0.7403189066059225
+                },
+                {
+                  "average_precision": 0.24430613234085266,
+                  "auroc": 0.7322097378277154
+                }
+              ],
+              "mean_ap": 0.31118550140196083
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.36550955167647636,
+                  "auroc": 0.7111894084988255
+                },
+                {
+                  "average_precision": 0.281172174644248,
+                  "auroc": 0.7181906931337456
+                },
+                {
+                  "average_precision": 0.24492260525316142,
+                  "auroc": 0.7273943285179241
+                }
+              ],
+              "mean_ap": 0.29720144385796193
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.3767586221368483,
+                  "auroc": 0.7377749306000426
+                },
+                {
+                  "average_precision": 0.25904620425585634,
+                  "auroc": 0.7089706041870051
+                },
+                {
+                  "average_precision": 0.22489146640105773,
+                  "auroc": 0.7033172819689674
+                }
+              ],
+              "mean_ap": 0.28689876426458744
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.35935385879573595,
+              "auroc": 0.679863147605083
+            },
+            "lstm_scratch": {
+              "average_precision": 0.221516400535338,
+              "auroc": 0.6354349951124145
+            },
+            "gru_reference": {
+              "average_precision": 0.4276262618685214,
+              "auroc": 0.7539589442815249
+            },
+            "gru_selected": {
+              "average_precision": 0.4276262618685214,
+              "auroc": 0.7539589442815249
+            }
+          }
+        }
+      ],
+      "summary": {
+        "lstm_pretrained": {
+          "average_precision": {
+            "fold_mean": 0.3016338204199579,
+            "fold_sd": 0.05860099691604307
+          },
+          "auroc": {
+            "fold_mean": 0.6958366403042373,
+            "fold_sd": 0.050286719169433725
+          }
+        },
+        "lstm_scratch": {
+          "average_precision": {
+            "fold_mean": 0.25061567482333824,
+            "fold_sd": 0.06989631210950208
+          },
+          "auroc": {
+            "fold_mean": 0.6809500791487222,
+            "fold_sd": 0.05181290243067563
+          }
+        },
+        "gru_reference": {
+          "average_precision": {
+            "fold_mean": 0.3574731343021878,
+            "fold_sd": 0.06323732346615274
+          },
+          "auroc": {
+            "fold_mean": 0.7406654348036905,
+            "fold_sd": 0.040178660321553455
+          }
+        },
+        "gru_selected": {
+          "average_precision": {
+            "fold_mean": 0.3574731343021878,
+            "fold_sd": 0.06323732346615274
+          },
+          "auroc": {
+            "fold_mean": 0.7406654348036905,
+            "fold_sd": 0.040178660321553455
+          }
+        }
+      },
+      "paired_contrasts": {
+        "lstm_pretrained_vs_lstm_scratch": {
+          "average_precision": {
+            "mean_delta": 0.05101814559661969,
+            "folds_above_reference": 3
+          },
+          "auroc": {
+            "mean_delta": 0.014886561155515187,
+            "folds_above_reference": 3
+          }
+        },
+        "gru_selected_vs_gru_reference": {
+          "average_precision": {
+            "mean_delta": 0.0,
+            "folds_above_reference": 0
+          },
+          "auroc": {
+            "mean_delta": 0.0,
+            "folds_above_reference": 0
+          }
+        }
+      },
+      "gru_selection_counts": {
+        "reference": 5,
+        "smaller": 0,
+        "shorter": 0
+      }
+    },
+    "sensitivity_21_6h": {
+      "admissions": 1815,
+      "patients": 1777,
+      "deaths": 157,
+      "excluded_admissions": 2,
+      "excluded_deaths": 0,
+      "folds": [
+        {
+          "fold": 1,
+          "fit_admissions": 1451,
+          "held_admissions": 364,
+          "held_deaths": 32,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.35290557401778727,
+                  "auroc": 0.6964963662002387
+                },
+                {
+                  "average_precision": 0.3078658178811095,
+                  "auroc": 0.6870286576168929
+                },
+                {
+                  "average_precision": 0.3479187498533505,
+                  "auroc": 0.7619073718827075
+                }
+              ],
+              "mean_ap": 0.3362300472507491
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.3364196947972014,
+                  "auroc": 0.6769172361427487
+                },
+                {
+                  "average_precision": 0.32929054418442116,
+                  "auroc": 0.6967787114845938
+                },
+                {
+                  "average_precision": 0.32316543504486395,
+                  "auroc": 0.7551109893121403
+                }
+              ],
+              "mean_ap": 0.3296252246754955
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.3529291193260554,
+                  "auroc": 0.7089706041870051
+                },
+                {
+                  "average_precision": 0.31582895186579224,
+                  "auroc": 0.7150398620986858
+                },
+                {
+                  "average_precision": 0.31308557983408875,
+                  "auroc": 0.7475472732255412
+                }
+              ],
+              "mean_ap": 0.3272812170086455
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.2874928444357636,
+              "auroc": 0.735316265060241
+            },
+            "lstm_scratch": {
+              "average_precision": 0.21894524112746078,
+              "auroc": 0.561417545180723
+            },
+            "gru_reference": {
+              "average_precision": 0.32221399325048566,
+              "auroc": 0.7243034638554217
+            },
+            "gru_selected": {
+              "average_precision": 0.32221399325048566,
+              "auroc": 0.7243034638554217
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "fit_admissions": 1449,
+          "held_admissions": 366,
+          "held_deaths": 32,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.2907562608202068,
+                  "auroc": 0.7011661807580175
+                },
+                {
+                  "average_precision": 0.3538454857593487,
+                  "auroc": 0.7367965367965369
+                },
+                {
+                  "average_precision": 0.3448181924054686,
+                  "auroc": 0.7257611628035017
+                }
+              ],
+              "mean_ap": 0.3298066463283414
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.27702616369960936,
+                  "auroc": 0.6693661591620775
+                },
+                {
+                  "average_precision": 0.3545360805187323,
+                  "auroc": 0.7447510822510823
+                },
+                {
+                  "average_precision": 0.2993587592664856,
+                  "auroc": 0.7116115179210484
+                }
+              ],
+              "mean_ap": 0.3103070011616091
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.27050012493935394,
+                  "auroc": 0.6735233776050101
+                },
+                {
+                  "average_precision": 0.34442904046525513,
+                  "auroc": 0.7362012987012987
+                },
+                {
+                  "average_precision": 0.3378466542545081,
+                  "auroc": 0.7047844519077244
+                }
+              ],
+              "mean_ap": 0.3175919398863724
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.24706412070656786,
+              "auroc": 0.6284618263473054
+            },
+            "lstm_scratch": {
+              "average_precision": 0.2779195879164121,
+              "auroc": 0.6432447604790419
+            },
+            "gru_reference": {
+              "average_precision": 0.2764454421471414,
+              "auroc": 0.7113585329341318
+            },
+            "gru_selected": {
+              "average_precision": 0.2764454421471414,
+              "auroc": 0.7113585329341318
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "fit_admissions": 1452,
+          "held_admissions": 363,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.21335664429234835,
+                  "auroc": 0.6569584553639223
+                },
+                {
+                  "average_precision": 0.47080857434234086,
+                  "auroc": 0.8049989226459814
+                },
+                {
+                  "average_precision": 0.3013977267818357,
+                  "auroc": 0.7159443552701981
+                }
+              ],
+              "mean_ap": 0.3285209818055083
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.21741900277389364,
+                  "auroc": 0.6714394185920382
+                },
+                {
+                  "average_precision": 0.4119303769878513,
+                  "auroc": 0.7819974143503555
+                },
+                {
+                  "average_precision": 0.3226358123623828,
+                  "auroc": 0.710219368646335
+                }
+              ],
+              "mean_ap": 0.31732839737470925
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.19854426864826172,
+                  "auroc": 0.6489315543985248
+                },
+                {
+                  "average_precision": 0.4460835869956085,
+                  "auroc": 0.7939021762551175
+                },
+                {
+                  "average_precision": 0.30802089030580915,
+                  "auroc": 0.7253611556982342
+                }
+              ],
+              "mean_ap": 0.31754958198322647
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.2596520329990275,
+              "auroc": 0.6648853478429849
+            },
+            "lstm_scratch": {
+              "average_precision": 0.2685345284299795,
+              "auroc": 0.6888359891177614
+            },
+            "gru_reference": {
+              "average_precision": 0.38579413780042515,
+              "auroc": 0.7094830936649824
+            },
+            "gru_selected": {
+              "average_precision": 0.38579413780042515,
+              "auroc": 0.7094830936649824
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "fit_admissions": 1454,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.38125868450779987,
+                  "auroc": 0.7436272914632823
+                },
+                {
+                  "average_precision": 0.3452106148635076,
+                  "auroc": 0.7764371514371513
+                },
+                {
+                  "average_precision": 0.2780967748285895,
+                  "auroc": 0.6560192616372391
+                }
+              ],
+              "mean_ap": 0.3348553580666323
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.3562256788203869,
+                  "auroc": 0.7343529666992081
+                },
+                {
+                  "average_precision": 0.320306622319203,
+                  "auroc": 0.7285499785499786
+                },
+                {
+                  "average_precision": 0.25468901950476813,
+                  "auroc": 0.6164794007490636
+                }
+              ],
+              "mean_ap": 0.3104071068814527
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.3542717831807857,
+                  "auroc": 0.7310445818418483
+                },
+                {
+                  "average_precision": 0.318793231470324,
+                  "auroc": 0.7437794937794938
+                },
+                {
+                  "average_precision": 0.27251788666551735,
+                  "auroc": 0.6374531835205992
+                }
+              ],
+              "mean_ap": 0.3151943004388757
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.23574550025152732,
+              "auroc": 0.5926197458455523
+            },
+            "lstm_scratch": {
+              "average_precision": 0.19274005098097358,
+              "auroc": 0.5564516129032259
+            },
+            "gru_reference": {
+              "average_precision": 0.35002017063911883,
+              "auroc": 0.7492668621700881
+            },
+            "gru_selected": {
+              "average_precision": 0.35002017063911883,
+              "auroc": 0.7492668621700881
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "fit_admissions": 1454,
+          "held_admissions": 361,
+          "held_deaths": 31,
+          "selected_gru": "reference",
+          "inner_search": [
+            {
+              "candidate": "reference",
+              "metrics": [
+                {
+                  "average_precision": 0.35657122351977116,
+                  "auroc": 0.7357841556487155
+                },
+                {
+                  "average_precision": 0.271273421090097,
+                  "auroc": 0.7282597011716649
+                },
+                {
+                  "average_precision": 0.22289045144298889,
+                  "auroc": 0.6940314587373411
+                }
+              ],
+              "mean_ap": 0.2835783653509524
+            },
+            {
+              "candidate": "smaller",
+              "metrics": [
+                {
+                  "average_precision": 0.35337013373435605,
+                  "auroc": 0.6956358164033107
+                },
+                {
+                  "average_precision": 0.27142458736624436,
+                  "auroc": 0.6961732774373858
+                },
+                {
+                  "average_precision": 0.2149518757443966,
+                  "auroc": 0.7066365007541479
+                }
+              ],
+              "mean_ap": 0.27991553228166566
+            },
+            {
+              "candidate": "shorter",
+              "metrics": [
+                {
+                  "average_precision": 0.30375063608033415,
+                  "auroc": 0.7164355584220145
+                },
+                {
+                  "average_precision": 0.24326263453387592,
+                  "auroc": 0.6950983553692358
+                },
+                {
+                  "average_precision": 0.20889727824276974,
+                  "auroc": 0.6782482223658693
+                }
+              ],
+              "mean_ap": 0.2519701829523266
+            }
+          ],
+          "metrics": {
+            "lstm_pretrained": {
+              "average_precision": 0.12169680428622834,
+              "auroc": 0.4492179863147605
+            },
+            "lstm_scratch": {
+              "average_precision": 0.32600272055113433,
+              "auroc": 0.6793743890518085
+            },
+            "gru_reference": {
+              "average_precision": 0.4617404693780738,
+              "auroc": 0.7687194525904203
+            },
+            "gru_selected": {
+              "average_precision": 0.4617404693780738,
+              "auroc": 0.7687194525904203
+            }
+          }
+        }
+      ],
+      "summary": {
+        "lstm_pretrained": {
+          "average_precision": {
+            "fold_mean": 0.23033026053582292,
+            "fold_sd": 0.0637140134755041
+          },
+          "auroc": {
+            "fold_mean": 0.6141002342821689,
+            "fold_sd": 0.1062147309485394
+          }
+        },
+        "lstm_scratch": {
+          "average_precision": {
+            "fold_mean": 0.25682842580119203,
+            "fold_sd": 0.052224056909624825
+          },
+          "auroc": {
+            "fold_mean": 0.6258648593465121,
+            "fold_sd": 0.06344751571635084
+          }
+        },
+        "gru_reference": {
+          "average_precision": {
+            "fold_mean": 0.35924284264304895,
+            "fold_sd": 0.0698611795920229
+          },
+          "auroc": {
+            "fold_mean": 0.7326262810430089,
+            "fold_sd": 0.025674985346504392
+          }
+        },
+        "gru_selected": {
+          "average_precision": {
+            "fold_mean": 0.35924284264304895,
+            "fold_sd": 0.0698611795920229
+          },
+          "auroc": {
+            "fold_mean": 0.7326262810430089,
+            "fold_sd": 0.025674985346504392
+          }
+        }
+      },
+      "paired_contrasts": {
+        "lstm_pretrained_vs_lstm_scratch": {
+          "average_precision": {
+            "mean_delta": -0.026498165265369123,
+            "folds_above_reference": 2
+          },
+          "auroc": {
+            "mean_delta": -0.011764625064343304,
+            "folds_above_reference": 2
+          }
+        },
+        "gru_selected_vs_gru_reference": {
+          "average_precision": {
+            "mean_delta": 0.0,
+            "folds_above_reference": 0
+          },
+          "auroc": {
+            "mean_delta": 0.0,
+            "folds_above_reference": 0
+          }
+        }
+      },
+      "gru_selection_counts": {
+        "reference": 5,
+        "smaller": 0,
+        "shorter": 0
+      }
+    }
+  },
+  "protocol": {
+    "endpoint": "same-hospitalization mortality at 24h landmark",
+    "panel": [
+      "lactate",
+      "total bilirubin",
+      "creatinine",
+      "glucose",
+      "pH"
+    ],
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "fold_seeds": "outer 42; inner 42 plus outer fold",
+    "training_seeds": "outer 42 plus fold; inner 42 plus 100*outer plus inner",
+    "lstm": "same 64/32 encoder, 32/16/8/1 head, train all parameters 20 epochs; pretrained alternative uses 10 autoencoder epochs on fitting fold only",
+    "lstm_preprocessing": "fold-local median and MinMax, masks and past-only fill",
+    "gru_candidates": [
+      {
+        "name": "reference",
+        "hidden": 16,
+        "epochs": 20
+      },
+      {
+        "name": "smaller",
+        "hidden": 8,
+        "epochs": 20
+      },
+      {
+        "name": "shorter",
+        "hidden": 16,
+        "epochs": 10
+      }
+    ],
+    "gru_selection": "inner-fold mean AP, ties favor reference then earlier candidate; independent selection for each timing window",
+    "gru_preprocessing": "per-fit observed mean/std and masks with past carry",
+    "optimization": "supervised BCE, Adam 0.001, batch 32, gradient clip 1, fixed epochs",
+    "sensitivity": "mask last lab bin before all fitting; common earlier-baseline subset",
+    "metrics": "fold mean AP and AUROC; paired contrasts descriptive, no pooled scores",
+    "limitations": "exploratory folds previously inspected, lab result time unavailable, no calibration, threshold, model freeze or test evaluation"
+  },
+  "development_arrays_sha256": "c16268129df565ac3433aa7bb39b1afc897a22b1b8f72d9ba9445f41ba5b5842",
+  "versions": {
+    "numpy": "2.2.6",
+    "torch": "2.8.0+cpu",
+    "scikit-learn": "1.7.1"
+  }
+}

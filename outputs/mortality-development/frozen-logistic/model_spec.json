@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "research_only": true,
+  "independently_validated": false,
+  "endpoint": "same_hospitalization_mortality_at_24_hour_landmark",
+  "c": 1.0,
+  "seed": 42,
+  "threshold": 0.07646250931594001,
+  "threshold_source": "Youden_on_full_development_grouped_OOF_probabilities",
+  "threshold_comparison": "probability >= threshold",
+  "threshold_transfer": "cross_fitted_threshold_transferred_to_full_development_fit_unvalidated",
+  "input": {
+    "shape": [
+      "admissions",
+      10,
+      3
+    ],
+    "marker_order": [
+      "lactate",
+      "total_bilirubin",
+      "creatinine"
+    ],
+    "units": [
+      "mmol/L",
+      "\u03bcmol/L",
+      "\u03bcmol/L"
+    ],
+    "bin_seconds": 8640,
+    "missing": "NaN_for_originally_unobserved_bins_no_forward_fill_or_scaling",
+    "aggregation": "last_valid_value_per_bin_within_first_24_hours"
+  },
+  "features": [
+    "lactate_last",
+    "lactate_minimum",
+    "lactate_maximum",
+    "lactate_slope_per_hour",
+    "lactate_occupied_bin_count",
+    "total_bilirubin_last",
+    "total_bilirubin_minimum",
+    "total_bilirubin_maximum",
+    "total_bilirubin_slope_per_hour",
+    "total_bilirubin_occupied_bin_count",
+    "creatinine_last",
+    "creatinine_minimum",
+    "creatinine_maximum",
+    "creatinine_slope_per_hour",
+    "creatinine_occupied_bin_count"
+  ],
+  "transformed_features": [
+    "lactate_last",
+    "lactate_minimum",
+    "lactate_maximum",
+    "lactate_slope_per_hour",
+    "lactate_occupied_bin_count",
+    "total_bilirubin_last",
+    "total_bilirubin_minimum",
+    "total_bilirubin_maximum",
+    "total_bilirubin_slope_per_hour",
+    "total_bilirubin_occupied_bin_count",
+    "creatinine_last",
+    "creatinine_minimum",
+    "creatinine_maximum",
+    "creatinine_slope_per_hour",
+    "creatinine_occupied_bin_count",
+    "missingindicator_lactate_last",
+    "missingindicator_lactate_minimum",
+    "missingindicator_lactate_maximum",
+    "missingindicator_lactate_slope_per_hour",
+    "missingindicator_total_bilirubin_last",
+    "missingindicator_total_bilirubin_minimum",
+    "missingindicator_total_bilirubin_maximum",
+    "missingindicator_total_bilirubin_slope_per_hour",
+    "missingindicator_creatinine_last",
+    "missingindicator_creatinine_minimum",
+    "missingindicator_creatinine_maximum",
+    "missingindicator_creatinine_slope_per_hour"
+  ],
+  "coefficients_after_imputation_and_standardization": [
+    [
+      0.7479650609222559,
+      0.01660341704502891,
+      -0.5132917474289187,
+      -0.1339325846660695,
+      0.6039803629675162,
+      -0.28519847898764455,
+      0.5080984409207171,
+      -0.14770541946517154,
+      -0.06158929862404807,
+      0.0790892022581858,
+      0.11701269885101513,
+      -0.16046844040497585,
+      0.043363788899287575,
+      -0.08736163351778069,
+      -0.11919495499280953,
+      -0.11490454570770511,
+      -0.11490454570770511,
+      -0.11490454570770511,
+      -0.12631218763904728,
+      0.0040701662747591565,
+      0.0040701662747591565,
+      0.0040701662747591565,
+      0.2583518099076305,
+      -0.09649323933771309,
+      -0.09649323933771466,
+      -0.09649323933771466,
+      -0.1314730367566214
+    ]
+  ],
+  "intercept": [
+    -2.6536750510192753
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "classifier_parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 2000,
+    "multi_class": "deprecated",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "training_admissions": 1817,
+  "calibration": "no_added_probability_calibration",
+  "performance": "outer_validation_report_is_not_performance_of_this_final_fitted_artifact",
+  "serialization": "joblib_load_only_trusted_artifacts_with_compatible_dependency_versions",
+  "model_sha256": "eb56251a1e2b08042df184728d9e28028f773831f77b99092a8af43fed329244",
+  "input_sha256": "476517a3b8753e5283ce1018874f17caee5fdc3fd7b5f159dbf87d2fc4c8ea75",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.1",
+    "joblib": "1.5.1"
+  },
+  "implementation_sha256": {
+    "mortality_operating_point.py": "deb3841b0599c1ea72580abb7723f11f21b8532aecdda52e482d414209ca8db2",
+    "mortality_comparison.py": "d97dadb46b8564cdb9fab7eaa12084b61df29da13cab2ebfab4957dd251999e1",
+    "mortality_development.py": "2c253a68ada271179af198f363e3827accdc08e262ddfb400f219ad8ac9ebd62",
+    "mortality_eval.py": "72fb5fa96e1ac254155065d5865aa51b9719e48125dad7fc31f327ad8a97c978",
+    "mortality_logistic.py": "f1737ee7017db862e402f24c3249d57f5787071ccb683f79c095df407bb5ca5b"
+  }
+}
